@@ -39,6 +39,7 @@ jobs:
       - name: Prepare GitHub Pages fallback
         run: |
           test -f .output/public/_shell.html
+          cp .output/public/_shell.html .output/public/index.html
           cp .output/public/_shell.html .output/public/404.html
           touch .output/public/.nojekyll
 
