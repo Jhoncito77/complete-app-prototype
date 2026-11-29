@@ -24,7 +24,6 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Logo } from "./Logo";
 import { UserMenu } from "./UserMenu";
-import { DemoStrip } from "./DemoNotice";
 import { logout, usePetCare } from "@/lib/petcare/store";
 import type { User } from "@/lib/petcare/types";
 import { cn } from "@/lib/utils";
@@ -107,7 +106,6 @@ export function ProviderShell({ user, children }: { user: User; children: ReactN
 
   return (
     <div className="min-h-screen">
-      <DemoStrip />
       <div className="flex">
         <aside className="no-print sticky top-0 hidden h-screen w-64 shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
           <SidebarNav user={user} />

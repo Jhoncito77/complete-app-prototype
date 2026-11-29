@@ -3,12 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import authImg from "@/assets/auth-mascotas.jpg";
 import { Logo } from "./Logo";
-import { DemoStrip } from "./DemoNotice";
 
 export function AuthLayout({ children, aside }: { children: ReactNode; aside: { title: string; text: string } }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <DemoStrip />
       <div className="grid flex-1 lg:grid-cols-2">
         <div className="flex flex-col px-4 py-6 sm:px-8 lg:px-14">
           <div className="flex items-center justify-between">

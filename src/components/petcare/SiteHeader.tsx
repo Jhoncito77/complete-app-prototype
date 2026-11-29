@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
 import { UserMenu } from "./UserMenu";
-import { DemoStrip } from "./DemoNotice";
 import { useHydrated, useSession } from "@/lib/petcare/store";
 
 type NavItem = { to: "/" | "/explorar" | "/propietario" | "/propietario/solicitudes" | "/propietario/perfil"; label: string; exact?: boolean | undefined };
@@ -34,7 +33,6 @@ export function SiteHeader() {
 
   return (
     <header className="no-print sticky top-0 z-40">
-      <DemoStrip />
       <div className="border-b border-border bg-card/90 backdrop-blur">
         <div className="container-app flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-8">
