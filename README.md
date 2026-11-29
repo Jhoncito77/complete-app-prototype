@@ -1,18 +1,15 @@
-# Complete App Prototype
+# PETCARE
 
-Genera el prototipo de esta app completa
 
-This project was built with [Lovable](https://lovable.dev).
+**Live app**: https://jhoncito77.github.io/complete-app-prototype/
 
-**Live app**: https://complete-app-prototype.lovable.app
+## Resumen de la App
 
-## Build with Lovable
+Aplicación web que centraliza servicios para mascotas.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/a81d086e-e5fa-465f-abb2-127753bc19a0).
+- **Proveedores**: pueden registrarce y publicar los servicios prestados
+- **Propietario**: pueden registrarse y solicitar servicios publicados por los proveedores
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
