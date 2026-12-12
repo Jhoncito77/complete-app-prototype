@@ -5,7 +5,13 @@ import authImg from "@/assets/auth-mascotas.jpg";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function AuthLayout({ children, aside }: { children: ReactNode; aside: { title: string; text: string } }) {
+export function AuthLayout({
+  children,
+  aside,
+}: {
+  children: ReactNode;
+  aside: { title: string; text: string };
+}) {
   return (
     <div className="flex min-h-screen flex-col">
       <div className="grid flex-1 lg:grid-cols-2">
@@ -13,13 +19,18 @@ export function AuthLayout({ children, aside }: { children: ReactNode; aside: { 
           <div className="flex items-center justify-between">
             <Logo />
             <div className="flex items-center gap-3">
-              <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary"
+              >
                 <ArrowLeft className="size-4" aria-hidden /> Volver al inicio
               </Link>
               <ThemeToggle />
             </div>
           </div>
-          <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10 animate-fade-up">{children}</main>
+          <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10 animate-fade-up">
+            {children}
+          </main>
         </div>
         <div className="relative hidden overflow-hidden bg-lavender lg:block">
           <div className="paw-pattern absolute inset-0" aria-hidden />

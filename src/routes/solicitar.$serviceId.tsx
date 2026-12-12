@@ -11,7 +11,13 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { formatPrice, getCategory } from "@/lib/petcare/categories";
 import { formatDate, formatTime, TIME_SLOTS } from "@/lib/petcare/format";
@@ -23,7 +29,10 @@ export const Route = createFileRoute("/solicitar/$serviceId")({
   head: () => ({
     meta: [
       { title: "Solicitar servicio — PetCare" },
-      { name: "description", content: "Envía una solicitud con tu fecha y hora preferidas. El proveedor te responderá." },
+      {
+        name: "description",
+        content: "Envía una solicitud con tu fecha y hora preferidas. El proveedor te responderá.",
+      },
       { property: "og:title", content: "Solicitar servicio — PetCare" },
       { property: "og:description", content: "Envía una solicitud de servicio para tu mascota." },
       { property: "og:type", content: "website" },
@@ -66,7 +75,11 @@ function RequestFlow({ user }: { user: User }) {
         icon={SearchX}
         title="Este servicio no está disponible"
         description="Puede que el proveedor lo haya retirado."
-        action={<Button asChild><Link to="/explorar">Explorar servicios</Link></Button>}
+        action={
+          <Button asChild>
+            <Link to="/explorar">Explorar servicios</Link>
+          </Button>
+        }
       />
     );
   }
@@ -113,7 +126,9 @@ function RequestFlow({ user }: { user: User }) {
               <CheckCircle2 className="size-8" aria-hidden />
             </span>
             <h1 className="mt-4 text-h1">¡Solicitud enviada!</h1>
-            <p className="mt-2 text-sm text-success-strong">{provider.name} recibió tu solicitud.</p>
+            <p className="mt-2 text-sm text-success-strong">
+              {provider.name} recibió tu solicitud.
+            </p>
           </div>
           <div className="space-y-5 p-6">
             <div className="flex items-center justify-between">
@@ -128,7 +143,8 @@ function RequestFlow({ user }: { user: User }) {
             </dl>
             <p className="flex gap-2 rounded-xl bg-warning-soft p-3 text-sm text-warning-strong">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-              Aún no es una reserva confirmada. La fecha y hora son preferencias: te avisaremos en "Mis solicitudes" cuando el proveedor acepte o rechace.
+              Aún no es una reserva confirmada. La fecha y hora son preferencias: te avisaremos en
+              "Mis solicitudes" cuando el proveedor acepte o rechace.
             </p>
             <div className="flex flex-col gap-2 sm:flex-row">
               <Button asChild className="flex-1">
@@ -147,19 +163,27 @@ function RequestFlow({ user }: { user: User }) {
   return (
     <div className="animate-fade-up">
       <Button asChild variant="ghost" size="sm" className="-ml-2 mb-4">
-        <Link to="/proveedores/$providerId" params={{ providerId: provider.id }}><ArrowLeft /> Volver al proveedor</Link>
+        <Link to="/proveedores/$providerId" params={{ providerId: provider.id }}>
+          <ArrowLeft /> Volver al proveedor
+        </Link>
       </Button>
       <h1 className="text-h1">Solicitar servicio</h1>
-      <p className="mt-1.5 text-sm text-muted-foreground md:text-base">Completa los datos mínimos. El proveedor confirmará si puede atenderte.</p>
+      <p className="mt-1.5 text-sm text-muted-foreground md:text-base">
+        Completa los datos mínimos. El proveedor confirmará si puede atenderte.
+      </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         <form onSubmit={onSubmit} noValidate className="surface-card space-y-5 p-6 lg:col-span-7">
           <FormField id="service" label="Servicio seleccionado">
             <Select value={service.id} onValueChange={setSelectedId}>
-              <SelectTrigger id="service"><SelectValue /></SelectTrigger>
+              <SelectTrigger id="service">
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 {options.map((o) => (
-                  <SelectItem key={o.id} value={o.id}>{o.name} · {formatPrice(o.price)}</SelectItem>
+                  <SelectItem key={o.id} value={o.id}>
+                    {o.name} · {formatPrice(o.price)}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -168,15 +192,25 @@ function RequestFlow({ user }: { user: User }) {
           <FormField id="pet" label="Mascota" error={errors.pet}>
             {user.pets.length > 0 ? (
               <Select value={pet} onValueChange={setPet}>
-                <SelectTrigger id="pet" aria-invalid={!!errors.pet}><SelectValue placeholder="Selecciona tu mascota" /></SelectTrigger>
+                <SelectTrigger id="pet" aria-invalid={!!errors.pet}>
+                  <SelectValue placeholder="Selecciona tu mascota" />
+                </SelectTrigger>
                 <SelectContent>
                   {user.pets.map((p) => (
-                    <SelectItem key={p.id} value={p.name}>{p.name} · {p.species}</SelectItem>
+                    <SelectItem key={p.id} value={p.name}>
+                      {p.name} · {p.species}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             ) : (
-              <Input id="pet" placeholder="Nombre de tu mascota" value={pet} onChange={(e) => setPet(e.target.value)} aria-invalid={!!errors.pet} />
+              <Input
+                id="pet"
+                placeholder="Nombre de tu mascota"
+                value={pet}
+                onChange={(e) => setPet(e.target.value)}
+                aria-invalid={!!errors.pet}
+              />
             )}
           </FormField>
 
@@ -221,42 +255,68 @@ function RequestFlow({ user }: { user: User }) {
                 </SelectTrigger>
                 <SelectContent>
                   {TIME_SLOTS.map((t) => (
-                    <SelectItem key={t} value={t}>{formatTime(t)}</SelectItem>
+                    <SelectItem key={t} value={t}>
+                      {formatTime(t)}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </FormField>
           </div>
 
-          <FormField id="notes" label="Observaciones" optional hint="Ej.: comportamiento, alergias o indicaciones para el proveedor.">
-            <Textarea id="notes" value={notes} maxLength={400} onChange={(e) => setNotes(e.target.value)} placeholder="Cuéntale al proveedor lo que necesite saber" />
+          <FormField
+            id="notes"
+            label="Observaciones"
+            optional
+            hint="Ej.: comportamiento, alergias o indicaciones para el proveedor."
+          >
+            <Textarea
+              id="notes"
+              value={notes}
+              maxLength={400}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="Cuéntale al proveedor lo que necesite saber"
+            />
           </FormField>
 
-          <Button type="submit" size="lg" className="w-full" loading={loading}>Enviar solicitud</Button>
+          <Button type="submit" size="lg" className="w-full" loading={loading}>
+            Enviar solicitud
+          </Button>
         </form>
 
         <aside className="lg:col-span-5">
           <div className="surface-card sticky top-28 p-6">
             <h2 className="text-h3">Resumen de la solicitud</h2>
             <div className="mt-4 flex items-start gap-3 rounded-xl bg-lavender p-4">
-              <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-lg", cat.tone)}>
+              <span
+                className={cn(
+                  "flex size-10 shrink-0 items-center justify-center rounded-lg",
+                  cat.tone,
+                )}
+              >
                 <cat.icon className="size-5" aria-hidden />
               </span>
               <div>
                 <p className="font-semibold">{service.name}</p>
                 <p className="text-sm text-muted-foreground">{provider.name}</p>
-                <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="size-3" aria-hidden /> {provider.neighborhood}, {provider.city}</p>
+                <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                  <MapPin className="size-3" aria-hidden /> {provider.neighborhood}, {provider.city}
+                </p>
               </div>
             </div>
             <dl className="mt-4 divide-y divide-border text-sm">
               <SummaryRow label="Precio orientativo" value={formatPrice(service.price)} />
               <SummaryRow label="Mascota" value={pet || "—"} />
-              <SummaryRow label="Fecha preferida" value={date ? format(date, "d 'de' MMMM yyyy", { locale: es }) : "—"} />
+              <SummaryRow
+                label="Fecha preferida"
+                value={date ? format(date, "d 'de' MMMM yyyy", { locale: es }) : "—"}
+              />
               <SummaryRow label="Hora preferida" value={time ? formatTime(time) : "—"} />
             </dl>
             <p className="mt-4 flex gap-2 rounded-xl bg-info-soft p-3 text-xs text-info-strong">
               <Info className="size-4 shrink-0" aria-hidden />
-              Enviar la solicitud no confirma la reserva. El pago se acuerda directamente con el proveedor.
+              Enviar la solicitud no confirma la reserva. El pago se acuerda directamente con el
+              proveedor.
             </p>
           </div>
         </aside>

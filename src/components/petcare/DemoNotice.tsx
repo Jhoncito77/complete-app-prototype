@@ -12,11 +12,21 @@ export function DemoStrip() {
           Prototipo navegable · Los proveedores y solicitudes son datos de demostración
         </p>
         <nav aria-label="Documentación del proyecto" className="hidden items-center gap-3 sm:flex">
-          <Link to="/design-system" className="hover:underline">Design System</Link>
-          <span aria-hidden className="text-secondary">·</span>
-          <Link to="/flujos" className="hover:underline">User Flow y Journey</Link>
-          <span aria-hidden className="text-secondary">·</span>
-          <Link to="/usabilidad" className="hover:underline">Pruebas de usabilidad</Link>
+          <Link to="/design-system" className="hover:underline">
+            Design System
+          </Link>
+          <span aria-hidden className="text-secondary">
+            ·
+          </span>
+          <Link to="/flujos" className="hover:underline">
+            User Flow y Journey
+          </Link>
+          <span aria-hidden className="text-secondary">
+            ·
+          </span>
+          <Link to="/usabilidad" className="hover:underline">
+            Pruebas de usabilidad
+          </Link>
         </nav>
       </div>
     </div>

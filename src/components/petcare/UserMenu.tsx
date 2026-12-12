@@ -25,7 +25,9 @@ export function initials(name: string) {
 export function UserAvatar({ name, className }: { name: string; className?: string }) {
   return (
     <Avatar className={className}>
-      <AvatarFallback className="bg-lavender text-sm font-semibold text-primary">{initials(name)}</AvatarFallback>
+      <AvatarFallback className="bg-lavender text-sm font-semibold text-primary">
+        {initials(name)}
+      </AvatarFallback>
     </Avatar>
   );
 }
@@ -41,8 +43,12 @@ export function UserMenu({ user }: { user: User }) {
       >
         <UserAvatar name={user.name} className="size-9" />
         <span className="hidden text-left leading-tight lg:block">
-          <span className="block text-sm font-semibold text-foreground">{user.name.split(" ")[0]}</span>
-          <span className="block text-xs text-muted-foreground">{isProvider ? "Proveedor" : "Propietario"}</span>
+          <span className="block text-sm font-semibold text-foreground">
+            {user.name.split(" ")[0]}
+          </span>
+          <span className="block text-xs text-muted-foreground">
+            {isProvider ? "Proveedor" : "Propietario"}
+          </span>
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60 rounded-xl">

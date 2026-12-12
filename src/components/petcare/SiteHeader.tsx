@@ -8,7 +8,11 @@ import { ThemeToggle } from "./ThemeToggle";
 import { UserMenu } from "./UserMenu";
 import { useHydrated, useSession } from "@/lib/petcare/store";
 
-type NavItem = { to: "/" | "/explorar" | "/propietario" | "/propietario/solicitudes" | "/propietario/perfil"; label: string; exact?: boolean | undefined };
+type NavItem = {
+  to: "/" | "/explorar" | "/propietario" | "/propietario/solicitudes" | "/propietario/perfil";
+  label: string;
+  exact?: boolean | undefined;
+};
 
 const PUBLIC_NAV: NavItem[] = [
   { to: "/", label: "Inicio", exact: true },
@@ -101,7 +105,11 @@ export function SiteHeader() {
                     </Link>
                   ))}
                   {user?.role === "proveedor" && (
-                    <Link to="/proveedor" onClick={() => setOpen(false)} className={`${linkBase} py-3 text-base`}>
+                    <Link
+                      to="/proveedor"
+                      onClick={() => setOpen(false)}
+                      className={`${linkBase} py-3 text-base`}
+                    >
                       Ir a mi panel
                     </Link>
                   )}
@@ -109,10 +117,14 @@ export function SiteHeader() {
                 {hydrated && !user && (
                   <div className="mt-6 flex flex-col gap-2">
                     <Button asChild variant="secondary">
-                      <Link to="/login" onClick={() => setOpen(false)}>Iniciar sesión</Link>
+                      <Link to="/login" onClick={() => setOpen(false)}>
+                        Iniciar sesión
+                      </Link>
                     </Button>
                     <Button asChild>
-                      <Link to="/registro" onClick={() => setOpen(false)}>Registrarse</Link>
+                      <Link to="/registro" onClick={() => setOpen(false)}>
+                        Registrarse
+                      </Link>
                     </Button>
                   </div>
                 )}

@@ -7,7 +7,7 @@ flowchart LR
     subgraph PR["Pull Request / rama de trabajo — ci.yml"]
         direction TB
         T["test<br/>tsc --noEmit + vitest"]
-        L["lint<br/>informativo, no bloquea"]
+        L["lint<br/>eslint + prettier"]
         B["build-healthcheck<br/>build SPA + servir + healthcheck"]
         T --> B
     end
@@ -33,7 +33,7 @@ flowchart LR
 | Workflow | Cuándo corre | Qué hace | ¿Bloquea? |
 | --- | --- | --- | --- |
 | `ci.yml` → `test` | PR y push a ramas ≠ `main` | `tsc --noEmit` y `vitest run` | Sí |
-| `ci.yml` → `lint` | Igual | `eslint .` | No (`continue-on-error`; hay errores de formato heredados) |
+| `ci.yml` → `lint` | Igual | `eslint .` (incluye las reglas de Prettier) | Sí. Si falla por formato, ejecuta `npm run format` |
 | `ci.yml` → `build-healthcheck` | Tras `test` | Compila con `GITHUB_PAGES=true`, sirve el build en `/complete-app-prototype/` y ejecuta el healthcheck | Sí |
 | `deploy.yml` → `build` | Push a `main` | Tests, build y artefacto de Pages | Sí |
 | `deploy.yml` → `healthcheck` | Tras `deploy` | Healthcheck de la URL publicada (8 intentos, 15 s) | Marca el workflow en rojo si el sitio no responde |
@@ -69,6 +69,6 @@ scripts/healthcheck.sh http://127.0.0.1:8080/complete-app-prototype/ 3 2
 
 ## Siguientes pasos sugeridos
 
-- Hacer obligatorio el check `test` y `build-healthcheck` con **branch protection** en `main` (Settings → Branches).
-- Quitar `continue-on-error` del lint cuando se ejecute `npm run format` en un commit aparte.
+- Hacer obligatorios los checks `test`, `lint` y `build-healthcheck` con **branch protection** en `main` (Settings → Branches).
+- Añadir un `.gitattributes` con `* text=auto eol=lf` para que en Windows no aparezcan errores `Delete ␍` de Prettier en local.
 - Añadir una prueba end-to-end (Playwright) del flujo registro → solicitud → aceptación y ejecutarla en `ci.yml`.

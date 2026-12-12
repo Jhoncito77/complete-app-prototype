@@ -33,6 +33,8 @@ use the editor.
 
 - PetCare is a front-end-only prototype: all data (users, providers, services, requests, usability notes) lives in `src/lib/petcare/store.ts` (useSyncExternalStore + localStorage, seeded from `seed.ts`). Why: the brief asks for a navigable prototype with locally simulated states; swap the store actions for a backend later without touching screens.
 - Request status transitions are enforced only in `canTransition` (pendiente → aceptada|rechazada, aceptada → finalizada). Why: single source for the core owner ↔ provider rule; covered by `src/test/petcare-rules.test.ts`.
+- Reviews are allowed only through `canReview` (owner of the request, status `finalizada`, one per request); `addReview` enforces it. Why: ratings must come from people who actually received the service; covered by `src/test/petcare-reviews.test.ts`.
+- Changing the shape of `PetCareState` means bumping `SEED_VERSION` and adding a step to `migrateState` in `store.ts`. Why: otherwise every returning user silently loses their saved data.
 - Role-gated areas (`/propietario/*`, `/proveedor/*`, `/solicitar/*`) render through `RequireRole` / the provider layout after hydration. Why: session is client-only, so SSR must not guess the user.
 - Status is always shown via `StatusBadge` (color + icon + text). Why: accessibility rule from the brief, never color alone.
 - Colors come only from the semantic tokens in `src/styles.css` (`bg-card`, `text-muted-foreground`, `bg-success-soft`…), never `bg-white` or hex values in components. Why: dark mode only redefines the tokens under `.dark`; hard-coded colors break it. See `docs/TEMAS.md`.

@@ -36,6 +36,8 @@ export interface Pet {
   species: "Perro" | "Gato" | "Otro";
   breed: string;
   age: string;
+  /** Alergias, cuidados especiales, carácter… */
+  notes?: string | undefined;
 }
 
 export interface User {
@@ -72,6 +74,19 @@ export interface ServiceRequest {
   history: StatusEvent[];
 }
 
+/** Calificación que deja el propietario sobre una solicitud finalizada (una por solicitud). */
+export interface Review {
+  id: string;
+  requestId: string;
+  providerId: string;
+  ownerId: string;
+  ownerName: string;
+  /** Entero de 1 a 5 */
+  rating: number;
+  comment: string;
+  createdAt: string; // ISO
+}
+
 export interface UsabilityEntry {
   taskId: string;
   participant: string;
@@ -88,6 +103,7 @@ export interface PetCareState {
   providers: Provider[];
   services: Service[];
   requests: ServiceRequest[];
+  reviews: Review[];
   sessionUserId: string | null;
   usability: UsabilityEntry[];
 }

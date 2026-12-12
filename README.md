@@ -149,7 +149,7 @@ Cada push a `main` ejecuta `.github/workflows/deploy.yml`: instala con Bun, corr
 
 | Workflow | Cuándo | Qué hace |
 | --- | --- | --- |
-| `ci.yml` | Pull Requests y ramas ≠ `main` | `tsc --noEmit` + pruebas (bloquean); lint (informativo); build, servido local y healthcheck |
+| `ci.yml` | Pull Requests y ramas ≠ `main` | `tsc --noEmit` + pruebas y lint (bloquean); build, servido local y healthcheck |
 | `deploy.yml` | Push a `main` | Pruebas → build → deploy → healthcheck post-deploy |
 | `healthcheck.yml` | Diario y manual | Healthcheck del sitio en producción |
 
@@ -162,13 +162,14 @@ Cada push a `main` ejecuta `.github/workflows/deploy.yml`: instala con Bun, corr
 3. Antes de abrir el Pull Request corre `npm test`, `npx tsc --noEmit` y `npm run build` (es lo mismo que valida el CI).
 4. No reescribas el historial ya publicado (el proyecto está conectado a Lovable; ver `AGENTS.md`).
 
+La guía completa (convención de commits, reglas del proyecto, checklist de revisión) está en [CONTRIBUTING.md](./CONTRIBUTING.md). Al abrir un issue o un Pull Request, GitHub carga automáticamente las plantillas de `.github/`.
+
 ## Qué podemos mejorar
 
 Ordenado de mayor a menor impacto según lo que se observó al revisar el código:
 
 **Calidad y automatización**
 - **Hacer obligatorio el CI.** Ya existe `ci.yml` (pruebas, typecheck, build y healthcheck); falta activar *branch protection* en `main` para exigir que pase antes de fusionar.
-- **Lint en rojo.** `npm run lint` reporta cerca de 500 errores, casi todos de formato de Prettier que `npm run format` corrige. Conviene hacerlo en un commit aparte (sin cambios de lógica) y luego quitar `continue-on-error` del job de lint en `ci.yml`.
 - **Un solo gestor de paquetes.** Mantener `bun.lock` y `package-lock.json` a la vez puede producir versiones distintas entre local y CI.
 - **Más pruebas.** Hoy solo hay pruebas de reglas de negocio, de rutas y del tema. Faltan pruebas de componentes (`RequireRole`, `StatusBadge`, formularios) y de los flujos completos (registro → solicitud → aceptación), idealmente end-to-end con Playwright dentro de `ci.yml`.
 

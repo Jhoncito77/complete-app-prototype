@@ -13,6 +13,9 @@ erDiagram
     USER ||--o{ SERVICE_REQUEST : "envía (propietario)"
     PROVIDER ||--o{ SERVICE_REQUEST : recibe
     SERVICE_REQUEST ||--|{ STATUS_EVENT : "registra historial"
+    SERVICE_REQUEST ||--o| REVIEW : "se califica en (si está finalizada)"
+    PROVIDER ||--o{ REVIEW : recibe
+    USER ||--o{ REVIEW : "escribe (propietario)"
 
     USER {
         string id
@@ -28,6 +31,7 @@ erDiagram
         string species "Perro | Gato | Otro"
         string breed
         string age
+        string notes "opcional: alergias, cuidados"
     }
     PROVIDER {
         string id
@@ -60,9 +64,23 @@ erDiagram
         string at "ISO"
         string note
     }
+    REVIEW {
+        string id
+        string requestId "única por solicitud"
+        string providerId
+        string ownerId
+        string ownerName
+        number rating "entero 1-5"
+        string comment
+        string createdAt "ISO"
+    }
 ```
 
 Además, `PetCareState` guarda `sessionUserId` (sesión actual), `usability` (notas de pruebas de usabilidad) y `version` (se compara con `SEED_VERSION`).
+
+### Versiones y migración
+
+`SEED_VERSION` es hoy **2** (la versión 2 agregó `reviews`). Al cargar, `migrateState` en `store.ts` lleva los datos guardados de la versión 1 a la 2 sin perder las solicitudes del usuario. Una versión desconocida se descarta y se vuelve al seed. Si cambias la forma de `PetCareState`, sube `SEED_VERSION` y agrega el paso correspondiente en `migrateState`, con su prueba en `src/test/petcare-reviews.test.ts`.
 
 ## Estados de una solicitud
 
@@ -86,3 +104,14 @@ stateDiagram-v2
 | `finalizada` | El servicio ya se prestó | Proveedor |
 
 Cualquier otra transición es ignorada por `updateRequestStatus`.
+
+## Reseñas
+
+La regla vive en `canReview` (`store.ts`) y `addReview` la aplica antes de guardar:
+
+- Solo el **propietario** de la solicitud puede calificarla.
+- Solo cuando la solicitud está **`finalizada`**.
+- **Una reseña por solicitud**. No se edita ni se borra en el prototipo.
+- `rating` es un entero de 1 a 5. El comentario es opcional (máximo 300 caracteres en la UI).
+
+El promedio de un proveedor se calcula con `providerRating` (redondeado a un decimal; `null` si no tiene reseñas). Se muestra en las tarjetas de `/explorar`, en el detalle del proveedor y en el panel del proveedor. En `/explorar` se puede ordenar por calificación y filtrar por "4 estrellas o más" (`searchProviders` en `src/lib/petcare/explore.ts`).
