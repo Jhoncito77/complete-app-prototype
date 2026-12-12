@@ -32,4 +32,4 @@ dist-ssr
 *.sw?
 
 # Generated presentation script
-Guion_video_PetCare.docx
+Guion_video_PetCare*.docx
