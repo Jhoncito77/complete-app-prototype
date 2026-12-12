@@ -4,6 +4,14 @@ export type Role = "propietario" | "proveedor";
 
 export type RequestStatus = "pendiente" | "aceptada" | "rechazada" | "finalizada";
 
+export interface Availability {
+  always: boolean;
+  /** JavaScript weekdays: 0 = Sunday, 6 = Saturday. */
+  days: number[];
+  start: string;
+  end: string;
+}
+
 export interface Service {
   id: string;
   providerId: string;
@@ -27,6 +35,7 @@ export interface Provider {
   phone: string;
   email: string;
   schedule: string;
+  availability?: Availability | undefined;
   image: string;
 }
 

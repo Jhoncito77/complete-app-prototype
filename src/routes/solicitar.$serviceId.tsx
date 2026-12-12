@@ -20,7 +20,8 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { formatPrice, getCategory } from "@/lib/petcare/categories";
-import { formatDate, formatTime, TIME_SLOTS } from "@/lib/petcare/format";
+import { isProviderAvailable, providerAvailability } from "@/lib/petcare/availability";
+import { formatDate, formatTime } from "@/lib/petcare/format";
 import { createRequest, usePetCare } from "@/lib/petcare/store";
 import type { ServiceRequest, User } from "@/lib/petcare/types";
 import { cn } from "@/lib/utils";
@@ -89,13 +90,25 @@ function RequestFlow({ user }: { user: User }) {
   const cat = getCategory(provider.category);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+  const availability = providerAvailability(provider);
+  const timeSlots = Array.from({ length: 48 }, (_, index) => {
+    const minutes = index * 30;
+    return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+  });
+  const availableTimeSlots = timeSlots.filter(
+    (slot) => availability.always || !date || isProviderAvailable(provider, date, slot),
+  );
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const next: Errors = {};
     if (!pet.trim()) next.pet = "Indica para qué mascota es el servicio.";
     if (!date) next.date = "Selecciona una fecha preferida.";
+    else if (!availability.always && !availability.days.includes(date.getDay()))
+      next.date = "El proveedor no atiende ese día. Elige otra fecha.";
     if (!time) next.time = "Selecciona una hora preferida.";
+    else if (date && !isProviderAvailable(provider!, date, time))
+      next.time = "La hora está fuera de la disponibilidad del proveedor.";
     setErrors(next);
     if (Object.keys(next).length || !date) return;
     setLoading(true);
@@ -238,9 +251,13 @@ function RequestFlow({ user }: { user: User }) {
                     selected={date}
                     onSelect={(d) => {
                       setDate(d);
+                      setTime("");
                       setCalOpen(false);
                     }}
-                    disabled={{ before: today }}
+                    disabled={(day) =>
+                      day < today ||
+                      (!availability.always && !availability.days.includes(day.getDay()))
+                    }
                   />
                 </PopoverContent>
               </Popover>
@@ -254,7 +271,7 @@ function RequestFlow({ user }: { user: User }) {
                   </span>
                 </SelectTrigger>
                 <SelectContent>
-                  {TIME_SLOTS.map((t) => (
+                  {availableTimeSlots.map((t) => (
                     <SelectItem key={t} value={t}>
                       {formatTime(t)}
                     </SelectItem>
@@ -299,6 +316,12 @@ function RequestFlow({ user }: { user: User }) {
               <div>
                 <p className="font-semibold">{service.name}</p>
                 <p className="text-sm text-muted-foreground">{provider.name}</p>
+                <p className="text-xs text-muted-foreground">
+                  Disponibilidad:{" "}
+                  {availability.always
+                    ? "24/7"
+                    : `${availability.days.length} días por semana, ${availability.start}–${availability.end}`}
+                </p>
                 <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                   <MapPin className="size-3" aria-hidden /> {provider.neighborhood}, {provider.city}
                 </p>

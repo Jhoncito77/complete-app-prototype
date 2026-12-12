@@ -40,6 +40,7 @@ erDiagram
         string city
         string neighborhood
         string schedule
+        Availability availability "24/7 por defecto o días y horas"
     }
     SERVICE {
         string id
@@ -80,7 +81,9 @@ Además, `PetCareState` guarda `sessionUserId` (sesión actual), `usability` (no
 
 ### Versiones y migración
 
-`SEED_VERSION` es hoy **2** (la versión 2 agregó `reviews`). Al cargar, `migrateState` en `store.ts` lleva los datos guardados de la versión 1 a la 2 sin perder las solicitudes del usuario. Una versión desconocida se descarta y se vuelve al seed. Si cambias la forma de `PetCareState`, sube `SEED_VERSION` y agrega el paso correspondiente en `migrateState`, con su prueba en `src/test/petcare-reviews.test.ts`.
+`SEED_VERSION` es hoy **3** (la versión 2 agregó `reviews`; la versión 3 agrega disponibilidad al proveedor). Al cargar, `migrateState` en `store.ts` lleva los datos de versiones anteriores a la versión actual sin perder solicitudes: quienes no tenían disponibilidad configurada reciben 24/7. Una versión desconocida se descarta y se vuelve al seed. Si cambias la forma de `PetCareState`, sube `SEED_VERSION` y agrega el paso correspondiente en `migrateState`.
+
+La disponibilidad permite indicar 24/7 o días de la semana y un intervalo horario. El formulario de solicitud deshabilita días no laborables y ofrece únicamente las horas que coinciden con ese intervalo.
 
 ## Estados de una solicitud
 

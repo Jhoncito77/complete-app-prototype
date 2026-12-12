@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { SEED, SEED_VERSION } from "./seed";
+import { DEFAULT_AVAILABILITY } from "./availability";
 import type {
   CategoryId,
   PetCareState,
@@ -46,7 +47,20 @@ function load() {
 export function migrateState(saved: PetCareState): PetCareState | null {
   if (saved.version === SEED_VERSION) return saved;
   // v1 → v2: se agregan las reseñas.
-  if (saved.version === 1) return { ...saved, version: SEED_VERSION, reviews: SEED.reviews };
+  if (saved.version === 1) {
+    return migrateState({ ...saved, version: 2, reviews: SEED.reviews });
+  }
+  // v2 → v3: proveedores antiguos reciben disponibilidad 24/7 por defecto.
+  if (saved.version === 2) {
+    return {
+      ...saved,
+      version: SEED_VERSION,
+      providers: saved.providers.map((provider) => ({
+        ...provider,
+        availability: provider.availability ?? DEFAULT_AVAILABILITY,
+      })),
+    };
+  }
   return null;
 }
 
@@ -175,6 +189,7 @@ export function register(input: RegisterInput): User {
       phone: input.business.phone,
       email: input.email,
       schedule: "",
+      availability: DEFAULT_AVAILABILITY,
       image: input.business.category,
     };
   }

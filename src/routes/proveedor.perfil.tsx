@@ -14,9 +14,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { CATEGORIES, CITIES } from "@/lib/petcare/categories";
+import { DEFAULT_AVAILABILITY, WEEKDAYS } from "@/lib/petcare/availability";
 import { updateProvider } from "@/lib/petcare/store";
-import type { CategoryId, Provider } from "@/lib/petcare/types";
+import type { Availability, CategoryId, Provider } from "@/lib/petcare/types";
 
 export const Route = createFileRoute("/proveedor/perfil")({
   head: () => ({
@@ -41,7 +43,7 @@ function ProviderProfilePage() {
   return <ProviderProfileForm key={provider.id} provider={provider} />;
 }
 
-type Fields = Omit<Provider, "id" | "image">;
+type Fields = Omit<Provider, "id" | "image" | "availability"> & { availability: Availability };
 
 function ProviderProfileForm({ provider }: { provider: Provider }) {
   const [f, setF] = useState<Fields>({
@@ -55,6 +57,7 @@ function ProviderProfileForm({ provider }: { provider: Provider }) {
     phone: provider.phone,
     email: provider.email,
     schedule: provider.schedule,
+    availability: provider.availability ?? DEFAULT_AVAILABILITY,
   });
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -65,6 +68,10 @@ function ProviderProfileForm({ provider }: { provider: Provider }) {
     const next: typeof errors = {};
     if (f.name.trim().length < 3) next.name = "Escribe el nombre del negocio.";
     if (!f.neighborhood.trim()) next.neighborhood = "Indica el barrio o zona.";
+    if (!f.availability.always && f.availability.days.length === 0)
+      next.availability = "Selecciona al menos un día disponible.";
+    if (!f.availability.always && f.availability.start >= f.availability.end)
+      next.availability = "La hora de cierre debe ser posterior a la de apertura.";
     if (f.phone.replace(/\D/g, "").length < 7) next.phone = "Ingresa un teléfono válido.";
     if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))
       next.email = "Revisa el formato del correo.";
@@ -191,6 +198,88 @@ function ProviderProfileForm({ provider }: { provider: Provider }) {
             />
           </FormField>
         </fieldset>
+        <section className="space-y-4 border-t border-border pt-6">
+          <div>
+            <h2 className="text-h3">Disponibilidad para solicitudes</h2>
+            <p className="text-sm text-muted-foreground">
+              Si no configuras un horario, los propietarios podrán solicitar servicios a cualquier
+              hora.
+            </p>
+          </div>
+          <label className="flex items-center gap-3 rounded-xl border border-border p-3">
+            <Checkbox
+              checked={f.availability.always}
+              onCheckedChange={(checked) =>
+                setF((p) => ({
+                  ...p,
+                  availability: { ...p.availability, always: checked === true },
+                }))
+              }
+            />
+            <span className="text-sm font-medium">Disponible 24/7</span>
+          </label>
+          {!f.availability.always && (
+            <div className="space-y-4 rounded-xl border border-border p-4">
+              {errors.availability && (
+                <p role="alert" className="text-sm text-destructive">
+                  {errors.availability}
+                </p>
+              )}
+              <fieldset>
+                <legend className="mb-2 text-sm font-medium">Días disponibles</legend>
+                <div className="flex flex-wrap gap-x-5 gap-y-3">
+                  {WEEKDAYS.map((day) => (
+                    <label key={day.value} className="flex items-center gap-2 text-sm">
+                      <Checkbox
+                        checked={f.availability.days.includes(day.value)}
+                        onCheckedChange={(checked) =>
+                          setF((p) => ({
+                            ...p,
+                            availability: {
+                              ...p.availability,
+                              days: checked
+                                ? [...new Set([...p.availability.days, day.value])]
+                                : p.availability.days.filter((value) => value !== day.value),
+                            },
+                          }))
+                        }
+                      />
+                      {day.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <FormField id="availability-start" label="Desde">
+                  <Input
+                    id="availability-start"
+                    type="time"
+                    value={f.availability.start}
+                    onChange={(e) =>
+                      setF((p) => ({
+                        ...p,
+                        availability: { ...p.availability, start: e.target.value },
+                      }))
+                    }
+                  />
+                </FormField>
+                <FormField id="availability-end" label="Hasta">
+                  <Input
+                    id="availability-end"
+                    type="time"
+                    value={f.availability.end}
+                    onChange={(e) =>
+                      setF((p) => ({
+                        ...p,
+                        availability: { ...p.availability, end: e.target.value },
+                      }))
+                    }
+                  />
+                </FormField>
+              </div>
+            </div>
+          )}
+        </section>
         <div className="flex justify-end border-t border-border pt-6">
           <Button type="submit" size="lg">
             Guardar cambios
