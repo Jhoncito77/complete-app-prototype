@@ -15,7 +15,11 @@ export const Route = createFileRoute("/usabilidad")({
   head: () => ({
     meta: [
       { title: "Pruebas de usabilidad — PetCare" },
-      { name: "description", content: "Plantilla para documentar tareas, hallazgos y mejoras de las pruebas con usuarios reales." },
+      {
+        name: "description",
+        content:
+          "Plantilla para documentar tareas, hallazgos y mejoras de las pruebas con usuarios reales.",
+      },
       { property: "og:title", content: "Pruebas de usabilidad — PetCare" },
       { property: "og:description", content: "Registro de pruebas de usabilidad de PetCare." },
       { property: "og:type", content: "website" },
@@ -34,16 +38,53 @@ const TASKS = [
   { id: "t6", title: "Como proveedor, aceptar o rechazar una solicitud" },
 ];
 
-const FIELDS: { key: keyof Omit<UsabilityEntry, "taskId">; label: string; placeholder: string; long?: boolean }[] = [
-  { key: "participant", label: "Perfil del participante", placeholder: "Ej.: propietario de perro, usa apps a diario (sin datos personales)" },
-  { key: "result", label: "Resultado observado", placeholder: "¿Completó la tarea? ¿Cómo lo hizo?", long: true },
-  { key: "difficulty", label: "Dificultad encontrada", placeholder: "Dónde dudó o se equivocó", long: true },
-  { key: "feedback", label: "Comentario o retroalimentación", placeholder: "Lo que dijo el participante", long: true },
+const FIELDS: {
+  key: keyof Omit<UsabilityEntry, "taskId">;
+  label: string;
+  placeholder: string;
+  long?: boolean;
+}[] = [
+  {
+    key: "participant",
+    label: "Perfil del participante",
+    placeholder: "Ej.: propietario de perro, usa apps a diario (sin datos personales)",
+  },
+  {
+    key: "result",
+    label: "Resultado observado",
+    placeholder: "¿Completó la tarea? ¿Cómo lo hizo?",
+    long: true,
+  },
+  {
+    key: "difficulty",
+    label: "Dificultad encontrada",
+    placeholder: "Dónde dudó o se equivocó",
+    long: true,
+  },
+  {
+    key: "feedback",
+    label: "Comentario o retroalimentación",
+    placeholder: "Lo que dijo el participante",
+    long: true,
+  },
   { key: "improvement", label: "Mejora propuesta", placeholder: "Qué cambiarías", long: true },
-  { key: "change", label: "Cambio realizado en el prototipo", placeholder: "Qué se modificó y dónde", long: true },
+  {
+    key: "change",
+    label: "Cambio realizado en el prototipo",
+    placeholder: "Qué se modificó y dónde",
+    long: true,
+  },
 ];
 
-const empty = (taskId: string): UsabilityEntry => ({ taskId, participant: "", result: "", difficulty: "", feedback: "", improvement: "", change: "" });
+const empty = (taskId: string): UsabilityEntry => ({
+  taskId,
+  participant: "",
+  result: "",
+  difficulty: "",
+  feedback: "",
+  improvement: "",
+  change: "",
+});
 
 function Usability() {
   const s = usePetCare();
@@ -55,12 +96,21 @@ function Usability() {
           eyebrow={<Badge variant="secondary">09 — Usability Testing</Badge>}
           title="Pruebas de usabilidad"
           description="Registra aquí los resultados reales de tus sesiones. No incluye participantes, tiempos ni resultados inventados. Lo que escribas se guarda en este navegador."
-          actions={<Button variant="secondary" className="no-print" onClick={() => window.print()}><Printer /> Imprimir / PDF</Button>}
+          actions={
+            <Button variant="secondary" className="no-print" onClick={() => window.print()}>
+              <Printer /> Imprimir / PDF
+            </Button>
+          }
         />
         <div className="mt-8 space-y-6">
           {TASKS.map((t, i) =>
             hydrated ? (
-              <TaskCard key={t.id} index={i + 1} title={t.title} initial={s.usability.find((u) => u.taskId === t.id) ?? empty(t.id)} />
+              <TaskCard
+                key={t.id}
+                index={i + 1}
+                title={t.title}
+                initial={s.usability.find((u) => u.taskId === t.id) ?? empty(t.id)}
+              />
             ) : (
               <div key={t.id} className="surface-card h-40" aria-hidden />
             ),
@@ -71,17 +121,32 @@ function Usability() {
   );
 }
 
-function TaskCard({ index, title, initial }: { index: number; title: string; initial: UsabilityEntry }) {
+function TaskCard({
+  index,
+  title,
+  initial,
+}: {
+  index: number;
+  title: string;
+  initial: UsabilityEntry;
+}) {
   const [entry, setEntry] = useState(initial);
   useEffect(() => setEntry(initial), [initial]);
   const filled = FIELDS.filter((f) => entry[f.key].trim()).length;
 
   return (
-    <section className="surface-card break-inside-avoid p-6" aria-labelledby={`task-${entry.taskId}`}>
+    <section
+      className="surface-card break-inside-avoid p-6"
+      aria-labelledby={`task-${entry.taskId}`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">{index}</span>
-          <h2 id={`task-${entry.taskId}`} className="text-h3">Tarea: {title}</h2>
+          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
+            {index}
+          </span>
+          <h2 id={`task-${entry.taskId}`} className="text-h3">
+            Tarea: {title}
+          </h2>
         </div>
         <Badge variant={filled === FIELDS.length ? "success" : filled > 0 ? "pending" : "outline"}>
           {filled === FIELDS.length && <CheckCircle2 aria-hidden />}
@@ -92,18 +157,40 @@ function TaskCard({ index, title, initial }: { index: number; title: string; ini
         {FIELDS.map((f) => {
           const id = `${entry.taskId}-${f.key}`;
           return (
-            <FormField key={f.key} id={id} label={f.label} className={f.key === "participant" ? "md:col-span-2" : undefined}>
+            <FormField
+              key={f.key}
+              id={id}
+              label={f.label}
+              className={f.key === "participant" ? "md:col-span-2" : undefined}
+            >
               {f.long ? (
-                <Textarea id={id} value={entry[f.key]} placeholder={f.placeholder} className="min-h-[80px]" onChange={(e) => setEntry((p) => ({ ...p, [f.key]: e.target.value }))} />
+                <Textarea
+                  id={id}
+                  value={entry[f.key]}
+                  placeholder={f.placeholder}
+                  className="min-h-[80px]"
+                  onChange={(e) => setEntry((p) => ({ ...p, [f.key]: e.target.value }))}
+                />
               ) : (
-                <Input id={id} value={entry[f.key]} placeholder={f.placeholder} onChange={(e) => setEntry((p) => ({ ...p, [f.key]: e.target.value }))} />
+                <Input
+                  id={id}
+                  value={entry[f.key]}
+                  placeholder={f.placeholder}
+                  onChange={(e) => setEntry((p) => ({ ...p, [f.key]: e.target.value }))}
+                />
               )}
             </FormField>
           );
         })}
       </div>
       <div className="no-print mt-4 flex justify-end">
-        <Button size="sm" onClick={() => { saveUsability(entry); toast.success(`Tarea ${index} guardada`); }}>
+        <Button
+          size="sm"
+          onClick={() => {
+            saveUsability(entry);
+            toast.success(`Tarea ${index} guardada`);
+          }}
+        >
           <Save /> Guardar tarea
         </Button>
       </div>

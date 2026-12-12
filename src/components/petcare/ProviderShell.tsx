@@ -29,7 +29,12 @@ import { logout, usePetCare } from "@/lib/petcare/store";
 import type { User } from "@/lib/petcare/types";
 import { cn } from "@/lib/utils";
 
-type ProviderPath = "/proveedor" | "/proveedor/solicitudes" | "/proveedor/servicios" | "/proveedor/reportes" | "/proveedor/perfil";
+type ProviderPath =
+  | "/proveedor"
+  | "/proveedor/solicitudes"
+  | "/proveedor/servicios"
+  | "/proveedor/reportes"
+  | "/proveedor/perfil";
 
 const NAV: { to: ProviderPath; label: string; icon: typeof LayoutDashboard; exact?: boolean }[] = [
   { to: "/proveedor", label: "Panel principal", icon: LayoutDashboard, exact: true },
@@ -42,7 +47,9 @@ const NAV: { to: ProviderPath; label: string; icon: typeof LayoutDashboard; exac
 function SidebarNav({ user, onNavigate }: { user: User; onNavigate?: () => void }) {
   const s = usePetCare();
   const navigate = useNavigate();
-  const pending = s.requests.filter((r) => r.providerId === user.providerId && r.status === "pendiente").length;
+  const pending = s.requests.filter(
+    (r) => r.providerId === user.providerId && r.status === "pendiente",
+  ).length;
   const provider = s.providers.find((p) => p.id === user.providerId);
 
   return (
@@ -61,7 +68,10 @@ function SidebarNav({ user, onNavigate }: { user: User; onNavigate?: () => void 
             onClick={onNavigate}
             activeOptions={{ exact: !!item.exact }}
             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            activeProps={{ className: "bg-lavender text-primary hover:bg-lavender hover:text-primary", "aria-current": "page" }}
+            activeProps={{
+              className: "bg-lavender text-primary hover:bg-lavender hover:text-primary",
+              "aria-current": "page",
+            }}
           >
             <item.icon className="size-[18px]" aria-hidden />
             <span className="flex-1">{item.label}</span>
@@ -103,7 +113,9 @@ function SidebarNav({ user, onNavigate }: { user: User; onNavigate?: () => void 
 export function ProviderShell({ user, children }: { user: User; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const current = NAV.find((n) => (n.exact ? location.pathname === n.to : location.pathname.startsWith(n.to)));
+  const current = NAV.find((n) =>
+    n.exact ? location.pathname === n.to : location.pathname.startsWith(n.to),
+  );
 
   return (
     <div className="min-h-screen">
@@ -117,7 +129,12 @@ export function ProviderShell({ user, children }: { user: User; children: ReactN
               <div className="flex items-center gap-3">
                 <Sheet open={open} onOpenChange={setOpen}>
                   <SheetTrigger asChild>
-                    <Button variant="outline" size="icon" className="lg:hidden" aria-label="Abrir menú del proveedor">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="lg:hidden"
+                      aria-label="Abrir menú del proveedor"
+                    >
                       <Menu />
                     </Button>
                   </SheetTrigger>
@@ -135,7 +152,9 @@ export function ProviderShell({ user, children }: { user: User; children: ReactN
                     </BreadcrumbItem>
                     <BreadcrumbSeparator className="hidden sm:block" />
                     <BreadcrumbItem>
-                      <BreadcrumbPage className="font-medium">{current?.label ?? "Panel principal"}</BreadcrumbPage>
+                      <BreadcrumbPage className="font-medium">
+                        {current?.label ?? "Panel principal"}
+                      </BreadcrumbPage>
                     </BreadcrumbItem>
                   </BreadcrumbList>
                 </Breadcrumb>

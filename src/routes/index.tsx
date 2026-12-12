@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, Search, Store } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  CheckCircle2,
+  ClipboardList,
+  Search,
+  Store,
+} from "lucide-react";
 import heroImg from "@/assets/hero-mascotas.jpg";
 import { Button } from "@/components/ui/button";
 import { PublicLayout } from "@/components/petcare/PublicLayout";
@@ -21,7 +28,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "PetCare — Cuida a tu mascota en un solo lugar" },
       {
         property: "og:description",
-        content: "Servicios para mascotas con información clara y solicitudes en una sola plataforma.",
+        content:
+          "Servicios para mascotas con información clara y solicitudes en una sola plataforma.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,14 +39,28 @@ export const Route = createFileRoute("/")({
 });
 
 const STEPS = [
-  { icon: Search, title: "Busca y compara", text: "Filtra por categoría y ubicación. Revisa descripción, servicios y precios orientativos." },
-  { icon: CalendarCheck, title: "Envía tu solicitud", text: "Elige el servicio, tu fecha y hora preferidas. Solo pedimos los datos necesarios." },
-  { icon: ClipboardList, title: "Sigue el estado", text: "El proveedor acepta o rechaza. Verás el estado actualizado en Mis solicitudes." },
+  {
+    icon: Search,
+    title: "Busca y compara",
+    text: "Filtra por categoría y ubicación. Revisa descripción, servicios y precios orientativos.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Envía tu solicitud",
+    text: "Elige el servicio, tu fecha y hora preferidas. Solo pedimos los datos necesarios.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Sigue el estado",
+    text: "El proveedor acepta o rechaza. Verás el estado actualizado en Mis solicitudes.",
+  },
 ];
 
 function Index() {
   const s = usePetCare();
-  const featured = ["p1", "p3", "p5"].map((id) => s.providers.find((p) => p.id === id)).filter(Boolean);
+  const featured = ["p1", "p3", "p5"]
+    .map((id) => s.providers.find((p) => p.id === id))
+    .filter(Boolean);
 
   return (
     <PublicLayout>
@@ -48,13 +70,15 @@ function Index() {
         <div className="container-app relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <div className="animate-fade-up lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-lavender px-3 py-1 text-xs font-medium text-accent-foreground">
-              <CheckCircle2 className="size-3.5" aria-hidden /> Veterinaria · Peluquería · Paseo · Cuidado temporal
+              <CheckCircle2 className="size-3.5" aria-hidden /> Veterinaria · Peluquería · Paseo ·
+              Cuidado temporal
             </span>
             <h1 className="mt-5 text-display">
               Cuida a tu mascota <span className="text-primary">en un solo lugar</span>
             </h1>
             <p className="mt-4 max-w-xl text-base text-muted-foreground md:text-lg">
-              Encuentra servicios para tu mascota con información clara y gestiona tus solicitudes desde una sola plataforma.
+              Encuentra servicios para tu mascota con información clara y gestiona tus solicitudes
+              desde una sola plataforma.
             </p>
             <SearchBar className="mt-8" />
             <div className="mt-6 flex flex-wrap gap-3">
@@ -112,7 +136,9 @@ function Index() {
       {/* Cómo funciona */}
       <section className="container-app py-12" aria-labelledby="how-title">
         <div className="rounded-3xl bg-lavender p-6 md:p-10">
-          <h2 id="how-title" className="text-h2">Cómo funciona</h2>
+          <h2 id="how-title" className="text-h2">
+            Cómo funciona
+          </h2>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
             {STEPS.map((step, i) => (
               <li key={step.title} className="surface-card p-5">
@@ -120,7 +146,9 @@ function Index() {
                   <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                     <step.icon className="size-5" aria-hidden />
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Paso {i + 1}</span>
+                  <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Paso {i + 1}
+                  </span>
                 </div>
                 <h3 className="mt-4 text-h3">{step.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{step.text}</p>
@@ -128,7 +156,8 @@ function Index() {
             ))}
           </ol>
           <p className="mt-5 text-sm text-accent-foreground">
-            Enviar una solicitud no confirma la reserva: la fecha y hora son preferencias sujetas a la respuesta del proveedor.
+            Enviar una solicitud no confirma la reserva: la fecha y hora son preferencias sujetas a
+            la respuesta del proveedor.
           </p>
         </div>
       </section>
@@ -146,7 +175,11 @@ function Index() {
         </SectionTitle>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p) => (
-            <ProviderCard key={p!.id} provider={p!} services={s.services.filter((x) => x.providerId === p!.id)} />
+            <ProviderCard
+              key={p!.id}
+              provider={p!}
+              services={s.services.filter((x) => x.providerId === p!.id)}
+            />
           ))}
         </div>
       </section>

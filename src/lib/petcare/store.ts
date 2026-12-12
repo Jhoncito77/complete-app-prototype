@@ -109,22 +109,31 @@ export function useSession(): User | null {
   return s.users.find((u) => u.id === s.sessionUserId) ?? null;
 }
 
-const uid = (prefix: string) => `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const uid = (prefix: string) =>
+  `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 // ---------- Auth ----------
 
-export function login(email: string, password: string): { ok: true; user: User } | { ok: false; field: "email" | "password"; error: string } {
+export function login(
+  email: string,
+  password: string,
+): { ok: true; user: User } | { ok: false; field: "email" | "password"; error: string } {
   load();
   const user = state.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
-  if (!user) return { ok: false, field: "email", error: "No encontramos una cuenta con este correo." };
-  if (user.password !== password) return { ok: false, field: "password", error: "La contraseña no es correcta." };
+  if (!user)
+    return { ok: false, field: "email", error: "No encontramos una cuenta con este correo." };
+  if (user.password !== password)
+    return { ok: false, field: "password", error: "La contraseña no es correcta." };
   setState((s) => ({ ...s, sessionUserId: user.id }));
   return { ok: true, user };
 }
 
 export function loginAs(role: Role): User {
   load();
-  const user = state.users.find((u) => u.role === role && (role === "propietario" ? u.id === "u1" : u.id === "u2")) ?? state.users.find((u) => u.role === role)!;
+  const user =
+    state.users.find(
+      (u) => u.role === role && (role === "propietario" ? u.id === "u1" : u.id === "u2"),
+    ) ?? state.users.find((u) => u.role === role)!;
   setState((s) => ({ ...s, sessionUserId: user.id }));
   return user;
 }
@@ -138,7 +147,9 @@ export interface RegisterInput {
   name: string;
   email: string;
   password: string;
-  business?: { name: string; category: CategoryId; city: string; neighborhood: string; phone: string } | undefined;
+  business?:
+    | { name: string; category: CategoryId; city: string; neighborhood: string; phone: string }
+    | undefined;
 }
 
 export function emailExists(email: string) {
@@ -194,7 +205,9 @@ export function updateUser(id: string, patch: Partial<Pick<User, "name" | "phone
 export function addPet(userId: string, pet: Omit<Pet, "id">) {
   setState((s) => ({
     ...s,
-    users: s.users.map((u) => (u.id === userId ? { ...u, pets: [...u.pets, { ...pet, id: uid("pet") }] } : u)),
+    users: s.users.map((u) =>
+      u.id === userId ? { ...u, pets: [...u.pets, { ...pet, id: uid("pet") }] } : u,
+    ),
   }));
 }
 
@@ -202,7 +215,9 @@ export function updatePet(userId: string, petId: string, patch: Omit<Pet, "id">)
   setState((s) => ({
     ...s,
     users: s.users.map((u) =>
-      u.id === userId ? { ...u, pets: u.pets.map((p) => (p.id === petId ? { ...patch, id: petId } : p)) } : u,
+      u.id === userId
+        ? { ...u, pets: u.pets.map((p) => (p.id === petId ? { ...patch, id: petId } : p)) }
+        : u,
     ),
   }));
 }
@@ -210,13 +225,17 @@ export function updatePet(userId: string, petId: string, patch: Omit<Pet, "id">)
 export function removePet(userId: string, petId: string) {
   setState((s) => ({
     ...s,
-    users: s.users.map((u) => (u.id === userId ? { ...u, pets: u.pets.filter((p) => p.id !== petId) } : u)),
+    users: s.users.map((u) =>
+      u.id === userId ? { ...u, pets: u.pets.filter((p) => p.id !== petId) } : u,
+    ),
   }));
 }
 
 // ---------- Requests ----------
 
-export function createRequest(input: Omit<ServiceRequest, "id" | "status" | "createdAt" | "history">): ServiceRequest {
+export function createRequest(
+  input: Omit<ServiceRequest, "id" | "status" | "createdAt" | "history">,
+): ServiceRequest {
   const now = new Date().toISOString();
   const request: ServiceRequest = {
     ...input,
@@ -241,7 +260,14 @@ export function updateRequestStatus(id: string, status: RequestStatus, note?: st
     ...s,
     requests: s.requests.map((r) =>
       r.id === id && canTransition(r.status, status)
-        ? { ...r, status, history: [...r.history, { status, at: new Date().toISOString(), note: note?.trim() || undefined }] }
+        ? {
+            ...r,
+            status,
+            history: [
+              ...r.history,
+              { status, at: new Date().toISOString(), note: note?.trim() || undefined },
+            ],
+          }
         : r,
     ),
   }));
@@ -265,7 +291,9 @@ export interface ReviewInput {
   comment: string;
 }
 
-export function addReview(input: ReviewInput): { ok: true; review: Review } | { ok: false; error: string } {
+export function addReview(
+  input: ReviewInput,
+): { ok: true; review: Review } | { ok: false; error: string } {
   load();
   const request = state.requests.find((r) => r.id === input.requestId);
   if (!request) return { ok: false, error: "No encontramos la solicitud." };
@@ -296,13 +324,18 @@ export function upsertService(service: Omit<Service, "id"> & { id?: string }): S
   const saved: Service = { ...service, id: service.id ?? uid("s") };
   setState((s) => ({
     ...s,
-    services: service.id ? s.services.map((x) => (x.id === service.id ? saved : x)) : [...s.services, saved],
+    services: service.id
+      ? s.services.map((x) => (x.id === service.id ? saved : x))
+      : [...s.services, saved],
   }));
   return saved;
 }
 
 export function setServicePublished(id: string, published: boolean) {
-  setState((s) => ({ ...s, services: s.services.map((x) => (x.id === id ? { ...x, published } : x)) }));
+  setState((s) => ({
+    ...s,
+    services: s.services.map((x) => (x.id === id ? { ...x, published } : x)),
+  }));
 }
 
 export function deleteService(id: string) {
@@ -310,7 +343,10 @@ export function deleteService(id: string) {
 }
 
 export function updateProvider(id: string, patch: Partial<Omit<Provider, "id">>) {
-  setState((s) => ({ ...s, providers: s.providers.map((p) => (p.id === id ? { ...p, ...patch } : p)) }));
+  setState((s) => ({
+    ...s,
+    providers: s.providers.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+  }));
 }
 
 // ---------- Usability ----------

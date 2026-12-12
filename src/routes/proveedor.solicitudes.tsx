@@ -12,7 +12,10 @@ export const Route = createFileRoute("/proveedor/solicitudes")({
   head: () => ({
     meta: [
       { title: "Solicitudes recibidas — PetCare" },
-      { name: "description", content: "Revisa, acepta o rechaza las solicitudes de los propietarios." },
+      {
+        name: "description",
+        content: "Revisa, acepta o rechaza las solicitudes de los propietarios.",
+      },
       { property: "og:title", content: "Solicitudes recibidas — PetCare" },
       { property: "og:description", content: "Gestión de solicitudes del proveedor." },
       { property: "og:type", content: "website" },
@@ -32,18 +35,35 @@ function ProviderRequestsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Solicitudes recibidas" description="La fecha y hora son preferencias del propietario. Al aceptar, la solicitud se convierte en reserva confirmada." />
+      <PageHeader
+        title="Solicitudes recibidas"
+        description="La fecha y hora son preferencias del propietario. Al aceptar, la solicitud se convierte en reserva confirmada."
+      />
       <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
         <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-xl bg-muted p-1">
-          <TabsTrigger value="pendiente" className="rounded-lg">Pendientes ({counts.pendiente})</TabsTrigger>
-          <TabsTrigger value="aceptada" className="rounded-lg">Aceptadas ({counts.aceptada})</TabsTrigger>
-          <TabsTrigger value="rechazada" className="rounded-lg">Rechazadas ({counts.rechazada})</TabsTrigger>
-          <TabsTrigger value="finalizada" className="rounded-lg">Finalizadas ({counts.finalizada})</TabsTrigger>
-          <TabsTrigger value="todas" className="rounded-lg">Todas ({counts.total})</TabsTrigger>
+          <TabsTrigger value="pendiente" className="rounded-lg">
+            Pendientes ({counts.pendiente})
+          </TabsTrigger>
+          <TabsTrigger value="aceptada" className="rounded-lg">
+            Aceptadas ({counts.aceptada})
+          </TabsTrigger>
+          <TabsTrigger value="rechazada" className="rounded-lg">
+            Rechazadas ({counts.rechazada})
+          </TabsTrigger>
+          <TabsTrigger value="finalizada" className="rounded-lg">
+            Finalizadas ({counts.finalizada})
+          </TabsTrigger>
+          <TabsTrigger value="todas" className="rounded-lg">
+            Todas ({counts.total})
+          </TabsTrigger>
         </TabsList>
       </Tabs>
       {list.length === 0 ? (
-        <EmptyState icon={Inbox} title="No hay solicitudes en este estado" description="Cuando un propietario te envíe una solicitud, aparecerá aquí." />
+        <EmptyState
+          icon={Inbox}
+          title="No hay solicitudes en este estado"
+          description="Cuando un propietario te envíe una solicitud, aparecerá aquí."
+        />
       ) : (
         <ProviderRequests requests={list} />
       )}

@@ -22,7 +22,10 @@ export interface ExploreFilters {
 }
 
 export function normalize(t: string) {
-  return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return t
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 /** Lowest published price of a provider; null if every service is "a consultar". */

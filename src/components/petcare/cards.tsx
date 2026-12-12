@@ -22,15 +22,25 @@ export function CategoryCard({ category, compact }: { category: CategoryMeta; co
         !compact && "sm:flex-col sm:items-start sm:p-5",
       )}
     >
-      <span className={cn("flex size-12 shrink-0 items-center justify-center rounded-xl", category.tone)}>
+      <span
+        className={cn(
+          "flex size-12 shrink-0 items-center justify-center rounded-xl",
+          category.tone,
+        )}
+      >
         <Icon className="size-6" aria-hidden strokeWidth={1.75} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center justify-between gap-2 text-base font-semibold text-foreground">
           {category.label}
-          <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
+          <ArrowRight
+            className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+            aria-hidden
+          />
         </span>
-        {!compact && <span className="mt-1 block text-sm text-muted-foreground">{category.description}</span>}
+        {!compact && (
+          <span className="mt-1 block text-sm text-muted-foreground">{category.description}</span>
+        )}
       </span>
     </Link>
   );
@@ -60,15 +70,21 @@ export function ProviderCard({ provider, services }: { provider: Provider; servi
         </Badge>
         <h3 className="mt-3 text-h3 leading-snug">{provider.name}</h3>
         <RatingSummary rating={rating} className="mt-1" />
-        <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{provider.tagline || provider.description || "Sin descripción todavía."}</p>
+        <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+          {provider.tagline || provider.description || "Sin descripción todavía."}
+        </p>
         <dl className="mt-4 space-y-1.5 text-sm">
           <div className="flex items-center gap-2 text-muted-foreground">
             <MapPin className="size-4 shrink-0" aria-hidden />
             <dt className="sr-only">Ubicación</dt>
-            <dd>{provider.neighborhood}, {provider.city}</dd>
+            <dd>
+              {provider.neighborhood}, {provider.city}
+            </dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-muted-foreground">{published.length} {published.length === 1 ? "servicio" : "servicios"}</dt>
+            <dt className="text-muted-foreground">
+              {published.length} {published.length === 1 ? "servicio" : "servicios"}
+            </dt>
             <dd className="font-semibold text-foreground">{formatPrice(minPrice(services))}</dd>
           </div>
         </dl>

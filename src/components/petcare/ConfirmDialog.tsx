@@ -41,9 +41,14 @@ export function ConfirmDialog({
         </AlertDialogHeader>
         {children}
         <AlertDialogFooter>
-          <AlertDialogCancel className={buttonVariants({ variant: "outline" })}>Cancelar</AlertDialogCancel>
+          <AlertDialogCancel className={buttonVariants({ variant: "outline" })}>
+            Cancelar
+          </AlertDialogCancel>
           <AlertDialogAction
-            className={buttonVariants({ variant: tone === "destructive" ? "destructive" : tone === "success" ? "success" : "default" })}
+            className={buttonVariants({
+              variant:
+                tone === "destructive" ? "destructive" : tone === "success" ? "success" : "default",
+            })}
             onClick={onConfirm}
           >
             {confirmLabel}

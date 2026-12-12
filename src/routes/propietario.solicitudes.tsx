@@ -18,7 +18,10 @@ export const Route = createFileRoute("/propietario/solicitudes")({
   head: () => ({
     meta: [
       { title: "Mis solicitudes — PetCare" },
-      { name: "description", content: "Consulta el estado de tus solicitudes y reservas de servicios para mascotas." },
+      {
+        name: "description",
+        content: "Consulta el estado de tus solicitudes y reservas de servicios para mascotas.",
+      },
       { property: "og:title", content: "Mis solicitudes — PetCare" },
       { property: "og:description", content: "Estado de solicitudes y reservas del propietario." },
       { property: "og:type", content: "website" },
@@ -38,7 +41,9 @@ function MyRequests() {
   const [reviewing, setReviewing] = useState<string | null>(null);
   if (!user) return null;
 
-  const mine = s.requests.filter((r) => r.ownerId === user.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const mine = s.requests
+    .filter((r) => r.ownerId === user.id)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const reviewingRequest = mine.find((r) => r.id === reviewing);
   const counts = countByStatus(mine);
   const list = filter === "todas" ? mine : mine.filter((r) => r.status === filter);
@@ -48,25 +53,47 @@ function MyRequests() {
       <PageHeader
         title="Mis solicitudes"
         description="Una solicitud pendiente aún no es una reserva. Cuando el proveedor la acepta, se convierte en reserva confirmada."
-        actions={<Button asChild><Link to="/explorar">Nueva solicitud</Link></Button>}
+        actions={
+          <Button asChild>
+            <Link to="/explorar">Nueva solicitud</Link>
+          </Button>
+        }
       />
 
       <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
         <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-xl bg-muted p-1">
-          <TabsTrigger value="todas" className="rounded-lg">Todas ({counts.total})</TabsTrigger>
-          <TabsTrigger value="pendiente" className="rounded-lg">Pendientes ({counts.pendiente})</TabsTrigger>
-          <TabsTrigger value="aceptada" className="rounded-lg">Reservas aceptadas ({counts.aceptada})</TabsTrigger>
-          <TabsTrigger value="rechazada" className="rounded-lg">Rechazadas ({counts.rechazada})</TabsTrigger>
-          <TabsTrigger value="finalizada" className="rounded-lg">Finalizadas ({counts.finalizada})</TabsTrigger>
+          <TabsTrigger value="todas" className="rounded-lg">
+            Todas ({counts.total})
+          </TabsTrigger>
+          <TabsTrigger value="pendiente" className="rounded-lg">
+            Pendientes ({counts.pendiente})
+          </TabsTrigger>
+          <TabsTrigger value="aceptada" className="rounded-lg">
+            Reservas aceptadas ({counts.aceptada})
+          </TabsTrigger>
+          <TabsTrigger value="rechazada" className="rounded-lg">
+            Rechazadas ({counts.rechazada})
+          </TabsTrigger>
+          <TabsTrigger value="finalizada" className="rounded-lg">
+            Finalizadas ({counts.finalizada})
+          </TabsTrigger>
         </TabsList>
       </Tabs>
 
       {list.length === 0 ? (
         <EmptyState
           icon={ClipboardList}
-          title={filter === "todas" ? "Aún no tienes solicitudes" : `No tienes solicitudes ${STATUS_META[filter as RequestStatus].label.toLowerCase()}s`}
+          title={
+            filter === "todas"
+              ? "Aún no tienes solicitudes"
+              : `No tienes solicitudes ${STATUS_META[filter as RequestStatus].label.toLowerCase()}s`
+          }
           description="Explora servicios y envía una solicitud con tu fecha preferida."
-          action={<Button asChild><Link to="/explorar">Explorar servicios</Link></Button>}
+          action={
+            <Button asChild>
+              <Link to="/explorar">Explorar servicios</Link>
+            </Button>
+          }
         />
       ) : (
         <ul className="space-y-4">
@@ -86,10 +113,14 @@ function MyRequests() {
                 )}
               >
                 {accepted && (
-                  <div className="bg-success-soft px-5 py-2 text-xs font-semibold text-success-strong">Reserva confirmada por el proveedor</div>
+                  <div className="bg-success-soft px-5 py-2 text-xs font-semibold text-success-strong">
+                    Reserva confirmada por el proveedor
+                  </div>
                 )}
                 {r.status === "pendiente" && (
-                  <div className="bg-warning-soft px-5 py-2 text-xs font-semibold text-warning-strong">Solicitud enviada · Esperando respuesta del proveedor</div>
+                  <div className="bg-warning-soft px-5 py-2 text-xs font-semibold text-warning-strong">
+                    Solicitud enviada · Esperando respuesta del proveedor
+                  </div>
                 )}
                 <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
                   <div className="min-w-0">
@@ -99,16 +130,34 @@ function MyRequests() {
                     </div>
                     <p className="mt-0.5 text-sm text-muted-foreground">
                       {prov ? (
-                        <Link to="/proveedores/$providerId" params={{ providerId: prov.id }} className="font-medium text-primary hover:underline">{prov.name}</Link>
-                      ) : "Proveedor"}{" "}
+                        <Link
+                          to="/proveedores/$providerId"
+                          params={{ providerId: prov.id }}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          {prov.name}
+                        </Link>
+                      ) : (
+                        "Proveedor"
+                      )}{" "}
                       · Para {r.petName}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
-                      <span className="flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden /> {formatDate(r.date)}</span>
-                      <span className="flex items-center gap-1.5"><Clock className="size-4" aria-hidden /> {formatTime(r.time)}</span>
-                      {prov && <span className="flex items-center gap-1.5"><MapPin className="size-4" aria-hidden /> {prov.neighborhood}, {prov.city}</span>}
+                      <span className="flex items-center gap-1.5">
+                        <CalendarDays className="size-4" aria-hidden /> {formatDate(r.date)}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <Clock className="size-4" aria-hidden /> {formatTime(r.time)}
+                      </span>
+                      {prov && (
+                        <span className="flex items-center gap-1.5">
+                          <MapPin className="size-4" aria-hidden /> {prov.neighborhood}, {prov.city}
+                        </span>
+                      )}
                     </div>
-                    <p className="mt-2 text-xs text-muted-foreground">{STATUS_META[r.status].help}</p>
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      {STATUS_META[r.status].help}
+                    </p>
                   </div>
                   <div className="flex flex-wrap gap-2 self-start md:flex-col md:items-end md:self-center">
                     {canReview(r, user.id, s.reviews) && (
@@ -116,8 +165,14 @@ function MyRequests() {
                         <Star /> Calificar servicio
                       </Button>
                     )}
-                    <Button variant="ghost" size="sm" onClick={() => setOpen(isOpen ? null : r.id)} aria-expanded={isOpen}>
-                      Historial <ChevronDown className={cn("transition-transform", isOpen && "rotate-180")} />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setOpen(isOpen ? null : r.id)}
+                      aria-expanded={isOpen}
+                    >
+                      Historial{" "}
+                      <ChevronDown className={cn("transition-transform", isOpen && "rotate-180")} />
                     </Button>
                   </div>
                 </div>
@@ -127,13 +182,20 @@ function MyRequests() {
                     <div className="mt-1 flex flex-wrap items-center gap-2">
                       <RatingStars value={review.rating} />
                       <span className="text-sm font-medium">{review.rating}/5</span>
-                      {review.comment && <span className="text-sm text-muted-foreground">· “{review.comment}”</span>}
+                      {review.comment && (
+                        <span className="text-sm text-muted-foreground">· “{review.comment}”</span>
+                      )}
                     </div>
                   </div>
                 )}
                 {isOpen && (
                   <div className="border-t border-border bg-muted/40 px-5 py-4">
-                    {r.notes && <p className="mb-4 text-sm"><span className="font-medium">Tus observaciones:</span> <span className="text-muted-foreground">{r.notes}</span></p>}
+                    {r.notes && (
+                      <p className="mb-4 text-sm">
+                        <span className="font-medium">Tus observaciones:</span>{" "}
+                        <span className="text-muted-foreground">{r.notes}</span>
+                      </p>
+                    )}
                     <RequestHistory history={r.history} />
                   </div>
                 )}
@@ -149,7 +211,9 @@ function MyRequests() {
           onOpenChange={(o) => !o && setReviewing(null)}
           requestId={reviewingRequest.id}
           ownerId={user.id}
-          providerName={s.providers.find((p) => p.id === reviewingRequest.providerId)?.name ?? "el proveedor"}
+          providerName={
+            s.providers.find((p) => p.id === reviewingRequest.providerId)?.name ?? "el proveedor"
+          }
         />
       )}
     </div>
