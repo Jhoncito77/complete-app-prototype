@@ -25,11 +25,7 @@ export function isProviderAvailable(provider: Provider, date: Date, time: string
   const availability = providerAvailability(provider);
   if (availability.always) return true;
   const day = date.getDay();
-  return (
-    availability.days.includes(day) &&
-    time >= availability.start &&
-    time < availability.end
-  );
+  return availability.days.includes(day) && time >= availability.start && time < availability.end;
 }
 
 export function availabilityLabel(provider: Provider): string {

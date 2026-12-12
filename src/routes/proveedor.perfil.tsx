@@ -201,28 +201,84 @@ function ProviderProfileForm({ provider }: { provider: Provider }) {
         <section className="space-y-4 border-t border-border pt-6">
           <div>
             <h2 className="text-h3">Disponibilidad para solicitudes</h2>
-            <p className="text-sm text-muted-foreground">Si no configuras un horario, los propietarios podrán solicitar servicios a cualquier hora.</p>
+            <p className="text-sm text-muted-foreground">
+              Si no configuras un horario, los propietarios podrán solicitar servicios a cualquier
+              hora.
+            </p>
           </div>
           <label className="flex items-center gap-3 rounded-xl border border-border p-3">
-            <Checkbox checked={f.availability.always} onCheckedChange={(checked) => setF((p) => ({ ...p, availability: { ...p.availability, always: checked === true } }))} />
+            <Checkbox
+              checked={f.availability.always}
+              onCheckedChange={(checked) =>
+                setF((p) => ({
+                  ...p,
+                  availability: { ...p.availability, always: checked === true },
+                }))
+              }
+            />
             <span className="text-sm font-medium">Disponible 24/7</span>
           </label>
-          {!f.availability.always && <div className="space-y-4 rounded-xl border border-border p-4">
-            {errors.availability && <p role="alert" className="text-sm text-destructive">{errors.availability}</p>}
-            <fieldset>
-              <legend className="mb-2 text-sm font-medium">Días disponibles</legend>
-              <div className="flex flex-wrap gap-x-5 gap-y-3">
-                {WEEKDAYS.map((day) => <label key={day.value} className="flex items-center gap-2 text-sm">
-                  <Checkbox checked={f.availability.days.includes(day.value)} onCheckedChange={(checked) => setF((p) => ({ ...p, availability: { ...p.availability, days: checked ? [...new Set([...p.availability.days, day.value])] : p.availability.days.filter((value) => value !== day.value) } }))} />
-                  {day.label}
-                </label>)}
+          {!f.availability.always && (
+            <div className="space-y-4 rounded-xl border border-border p-4">
+              {errors.availability && (
+                <p role="alert" className="text-sm text-destructive">
+                  {errors.availability}
+                </p>
+              )}
+              <fieldset>
+                <legend className="mb-2 text-sm font-medium">Días disponibles</legend>
+                <div className="flex flex-wrap gap-x-5 gap-y-3">
+                  {WEEKDAYS.map((day) => (
+                    <label key={day.value} className="flex items-center gap-2 text-sm">
+                      <Checkbox
+                        checked={f.availability.days.includes(day.value)}
+                        onCheckedChange={(checked) =>
+                          setF((p) => ({
+                            ...p,
+                            availability: {
+                              ...p.availability,
+                              days: checked
+                                ? [...new Set([...p.availability.days, day.value])]
+                                : p.availability.days.filter((value) => value !== day.value),
+                            },
+                          }))
+                        }
+                      />
+                      {day.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <FormField id="availability-start" label="Desde">
+                  <Input
+                    id="availability-start"
+                    type="time"
+                    value={f.availability.start}
+                    onChange={(e) =>
+                      setF((p) => ({
+                        ...p,
+                        availability: { ...p.availability, start: e.target.value },
+                      }))
+                    }
+                  />
+                </FormField>
+                <FormField id="availability-end" label="Hasta">
+                  <Input
+                    id="availability-end"
+                    type="time"
+                    value={f.availability.end}
+                    onChange={(e) =>
+                      setF((p) => ({
+                        ...p,
+                        availability: { ...p.availability, end: e.target.value },
+                      }))
+                    }
+                  />
+                </FormField>
               </div>
-            </fieldset>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <FormField id="availability-start" label="Desde"><Input id="availability-start" type="time" value={f.availability.start} onChange={(e) => setF((p) => ({ ...p, availability: { ...p.availability, start: e.target.value } }))} /></FormField>
-              <FormField id="availability-end" label="Hasta"><Input id="availability-end" type="time" value={f.availability.end} onChange={(e) => setF((p) => ({ ...p, availability: { ...p.availability, end: e.target.value } }))} /></FormField>
             </div>
-          </div>}
+          )}
         </section>
         <div className="flex justify-end border-t border-border pt-6">
           <Button type="submit" size="lg">

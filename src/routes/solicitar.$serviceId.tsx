@@ -95,8 +95,8 @@ function RequestFlow({ user }: { user: User }) {
     const minutes = index * 30;
     return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
   });
-  const availableTimeSlots = timeSlots.filter((slot) =>
-    availability.always || !date || isProviderAvailable(provider, date, slot),
+  const availableTimeSlots = timeSlots.filter(
+    (slot) => availability.always || !date || isProviderAvailable(provider, date, slot),
   );
 
   function onSubmit(e: FormEvent) {
@@ -255,7 +255,8 @@ function RequestFlow({ user }: { user: User }) {
                       setCalOpen(false);
                     }}
                     disabled={(day) =>
-                      day < today || (!availability.always && !availability.days.includes(day.getDay()))
+                      day < today ||
+                      (!availability.always && !availability.days.includes(day.getDay()))
                     }
                   />
                 </PopoverContent>
@@ -315,7 +316,12 @@ function RequestFlow({ user }: { user: User }) {
               <div>
                 <p className="font-semibold">{service.name}</p>
                 <p className="text-sm text-muted-foreground">{provider.name}</p>
-                <p className="text-xs text-muted-foreground">Disponibilidad: {availability.always ? "24/7" : `${availability.days.length} días por semana, ${availability.start}–${availability.end}`}</p>
+                <p className="text-xs text-muted-foreground">
+                  Disponibilidad:{" "}
+                  {availability.always
+                    ? "24/7"
+                    : `${availability.days.length} días por semana, ${availability.start}–${availability.end}`}
+                </p>
                 <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                   <MapPin className="size-3" aria-hidden /> {provider.neighborhood}, {provider.city}
                 </p>

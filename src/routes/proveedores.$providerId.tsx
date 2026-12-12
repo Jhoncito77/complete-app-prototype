@@ -212,7 +212,11 @@ function ProviderDetail() {
             <div className="surface-card sticky top-28 space-y-5 p-6">
               <h2 className="text-h3">Ubicación y contacto</h2>
               <dl className="space-y-4 text-sm">
-                <InfoRow icon={Clock} label="Disponibilidad para solicitudes" value={availabilityLabel(provider)} />
+                <InfoRow
+                  icon={Clock}
+                  label="Disponibilidad para solicitudes"
+                  value={availabilityLabel(provider)}
+                />
                 <InfoRow
                   icon={MapPin}
                   label="Ubicación"
