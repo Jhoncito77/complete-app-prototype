@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { UserMenu } from "./UserMenu";
 import { useHydrated, useSession } from "@/lib/petcare/store";
 
@@ -53,6 +54,7 @@ export function SiteHeader() {
           </div>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             {!hydrated ? (
               <div className="h-10 w-40" aria-hidden />
             ) : user ? (

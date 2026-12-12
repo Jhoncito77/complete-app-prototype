@@ -23,6 +23,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { UserMenu } from "./UserMenu";
 import { logout, usePetCare } from "@/lib/petcare/store";
 import type { User } from "@/lib/petcare/types";
@@ -139,7 +140,10 @@ export function ProviderShell({ user, children }: { user: User; children: ReactN
                   </BreadcrumbList>
                 </Breadcrumb>
               </div>
-              <UserMenu user={user} />
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <UserMenu user={user} />
+              </div>
             </div>
           </header>
           <main className={cn("px-4 py-6 sm:px-6 lg:px-8 lg:py-8")}>

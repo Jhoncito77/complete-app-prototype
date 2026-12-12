@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import authImg from "@/assets/auth-mascotas.jpg";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function AuthLayout({ children, aside }: { children: ReactNode; aside: { title: string; text: string } }) {
   return (
@@ -11,9 +12,12 @@ export function AuthLayout({ children, aside }: { children: ReactNode; aside: { 
         <div className="flex flex-col px-4 py-6 sm:px-8 lg:px-14">
           <div className="flex items-center justify-between">
             <Logo />
-            <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary">
-              <ArrowLeft className="size-4" aria-hidden /> Volver al inicio
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary">
+                <ArrowLeft className="size-4" aria-hidden /> Volver al inicio
+              </Link>
+              <ThemeToggle />
+            </div>
           </div>
           <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10 animate-fade-up">{children}</main>
         </div>
