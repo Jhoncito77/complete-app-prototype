@@ -12,3 +12,15 @@
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Flujo de ramas, commits, reglas del proyecto y checklist de Pull Requests |
 
 > Los diagramas reflejan el código al momento de escribirse. Si cambias rutas, el modelo de datos o los workflows, actualiza también el diagrama correspondiente en el mismo Pull Request.
+
+## Capturas de pantalla
+
+Las imágenes de `docs/images/` (escritorio y móvil, tema claro y oscuro) las genera `scripts/capture-screenshots.py` con la app corriendo:
+
+```sh
+pip install playwright pillow && playwright install chromium
+npm run dev -- --port 5199 &
+python3 scripts/capture-screenshots.py            # usa --base y --out para cambiar URL o carpeta
+```
+
+Si ya tienes Chrome instalado, define `CHROME_PATH` con su ruta en lugar de ejecutar `playwright install`. Los nombres siguen el patrón `<dispositivo>-<tema>-<NN>-<pantalla>.webp` y son los que referencia el README. Si añades una pantalla nueva, agrégala al script y a la sección "Capturas de la app" del README.
