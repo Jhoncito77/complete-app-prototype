@@ -35,3 +35,5 @@ use the editor.
 - Request status transitions are enforced only in `canTransition` (pendiente → aceptada|rechazada, aceptada → finalizada). Why: single source for the core owner ↔ provider rule; covered by `src/test/petcare-rules.test.ts`.
 - Role-gated areas (`/propietario/*`, `/proveedor/*`, `/solicitar/*`) render through `RequireRole` / the provider layout after hydration. Why: session is client-only, so SSR must not guess the user.
 - Status is always shown via `StatusBadge` (color + icon + text). Why: accessibility rule from the brief, never color alone.
+- Colors come only from the semantic tokens in `src/styles.css` (`bg-card`, `text-muted-foreground`, `bg-success-soft`…), never `bg-white` or hex values in components. Why: dark mode only redefines the tokens under `.dark`; hard-coded colors break it. See `docs/TEMAS.md`.
+- Update the matching Mermaid diagram in `docs/` when you change routes, the data model or the workflows. Why: the diagrams are the team's shared map of the app.
