@@ -684,7 +684,7 @@ const reviews: Review[] = [
   },
 ];
 
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 
 export const SEED: PetCareState = {
   version: SEED_VERSION,
