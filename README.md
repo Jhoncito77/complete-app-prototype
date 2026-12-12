@@ -162,6 +162,8 @@ Cada push a `main` ejecuta `.github/workflows/deploy.yml`: instala con Bun, corr
 3. Antes de abrir el Pull Request corre `npm test`, `npx tsc --noEmit` y `npm run build` (es lo mismo que valida el CI).
 4. No reescribas el historial ya publicado (el proyecto está conectado a Lovable; ver `AGENTS.md`).
 
+La guía completa (convención de commits, reglas del proyecto, checklist de revisión) está en [CONTRIBUTING.md](./CONTRIBUTING.md). Al abrir un issue o un Pull Request, GitHub carga automáticamente las plantillas de `.github/`.
+
 ## Qué podemos mejorar
 
 Ordenado de mayor a menor impacto según lo que se observó al revisar el código:

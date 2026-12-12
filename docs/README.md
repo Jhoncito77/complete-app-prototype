@@ -9,5 +9,6 @@
 | [FLUJOS.md](./FLUJOS.md) | Flujos de propietario y proveedor, ciclo de vida de una solicitud y protección por rol |
 | [TEMAS.md](./TEMAS.md) | Cómo funciona el modo oscuro y cómo mantenerlo al crear componentes |
 | [CI-CD.md](./CI-CD.md) | Workflows de GitHub Actions, pruebas y healthchecks |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | Flujo de ramas, commits, reglas del proyecto y checklist de Pull Requests |
 
 > Los diagramas reflejan el código al momento de escribirse. Si cambias rutas, el modelo de datos o los workflows, actualiza también el diagrama correspondiente en el mismo Pull Request.
