@@ -13,6 +13,65 @@ Es un **prototipo solo de front-end**: no hay backend. Los datos (usuarios, prov
 
 Cuentas de demostración (pantalla de login → "Acceso rápido"): `ana@petcare.demo` (propietario) y `huellitas@petcare.demo` (proveedor), ambas con la contraseña `demo1234`.
 
+## Capturas de la app
+
+Capturas reales de la app en ejecución con los datos de ejemplo. Es una app **responsive**: el mismo código se adapta a escritorio y móvil, y respeta el tema claro u oscuro.
+
+### Versión web (escritorio)
+
+<table>
+<tr><th>Tema claro</th><th>Tema oscuro</th></tr>
+<tr><td><b>Inicio</b><br><img src="docs/images/desktop-light-01-inicio.webp" alt="Inicio en escritorio, tema claro"></td><td><b>Inicio</b><br><img src="docs/images/desktop-dark-01-inicio.webp" alt="Inicio en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Explorar servicios</b><br><img src="docs/images/desktop-light-02-explorar.webp" alt="Explorar servicios en escritorio, tema claro"></td><td><b>Explorar servicios</b><br><img src="docs/images/desktop-dark-02-explorar.webp" alt="Explorar servicios en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Explorar con filtros (4 estrellas o más)</b><br><img src="docs/images/desktop-light-02b-explorar-filtrado.webp" alt="Explorar con filtros (4 estrellas o más) en escritorio, tema claro"></td><td><b>Explorar con filtros (4 estrellas o más)</b><br><img src="docs/images/desktop-dark-02b-explorar-filtrado.webp" alt="Explorar con filtros (4 estrellas o más) en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Detalle del proveedor</b><br><img src="docs/images/desktop-light-03-proveedor.webp" alt="Detalle del proveedor en escritorio, tema claro"></td><td><b>Detalle del proveedor</b><br><img src="docs/images/desktop-dark-03-proveedor.webp" alt="Detalle del proveedor en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Reseñas de propietarios</b><br><img src="docs/images/desktop-light-03b-resenas.webp" alt="Reseñas de propietarios en escritorio, tema claro"></td><td><b>Reseñas de propietarios</b><br><img src="docs/images/desktop-dark-03b-resenas.webp" alt="Reseñas de propietarios en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Iniciar sesión</b><br><img src="docs/images/desktop-light-04-login.webp" alt="Iniciar sesión en escritorio, tema claro"></td><td><b>Iniciar sesión</b><br><img src="docs/images/desktop-dark-04-login.webp" alt="Iniciar sesión en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Solicitar servicio (propietario)</b><br><img src="docs/images/desktop-light-05-solicitar.webp" alt="Solicitar servicio (propietario) en escritorio, tema claro"></td><td><b>Solicitar servicio (propietario)</b><br><img src="docs/images/desktop-dark-05-solicitar.webp" alt="Solicitar servicio (propietario) en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Mis solicitudes (propietario)</b><br><img src="docs/images/desktop-light-06-mis-solicitudes.webp" alt="Mis solicitudes (propietario) en escritorio, tema claro"></td><td><b>Mis solicitudes (propietario)</b><br><img src="docs/images/desktop-dark-06-mis-solicitudes.webp" alt="Mis solicitudes (propietario) en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Perfil y mascotas (propietario)</b><br><img src="docs/images/desktop-light-10-perfil-propietario.webp" alt="Perfil y mascotas (propietario) en escritorio, tema claro"></td><td><b>Perfil y mascotas (propietario)</b><br><img src="docs/images/desktop-dark-10-perfil-propietario.webp" alt="Perfil y mascotas (propietario) en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Panel del proveedor</b><br><img src="docs/images/desktop-light-07-panel-proveedor.webp" alt="Panel del proveedor en escritorio, tema claro"></td><td><b>Panel del proveedor</b><br><img src="docs/images/desktop-dark-07-panel-proveedor.webp" alt="Panel del proveedor en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Solicitudes recibidas (proveedor)</b><br><img src="docs/images/desktop-light-08-solicitudes-proveedor.webp" alt="Solicitudes recibidas (proveedor) en escritorio, tema claro"></td><td><b>Solicitudes recibidas (proveedor)</b><br><img src="docs/images/desktop-dark-08-solicitudes-proveedor.webp" alt="Solicitudes recibidas (proveedor) en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Mis servicios (proveedor)</b><br><img src="docs/images/desktop-light-09-servicios.webp" alt="Mis servicios (proveedor) en escritorio, tema claro"></td><td><b>Mis servicios (proveedor)</b><br><img src="docs/images/desktop-dark-09-servicios.webp" alt="Mis servicios (proveedor) en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Perfil del proveedor</b><br><img src="docs/images/desktop-light-11-perfil-proveedor.webp" alt="Perfil del proveedor en escritorio, tema claro"></td><td><b>Perfil del proveedor</b><br><img src="docs/images/desktop-dark-11-perfil-proveedor.webp" alt="Perfil del proveedor en escritorio, tema oscuro"></td></tr>
+<tr><td><b>Disponibilidad para solicitudes (proveedor)</b><br><img src="docs/images/desktop-light-12-disponibilidad.webp" alt="Disponibilidad para solicitudes (proveedor) en escritorio, tema claro"></td><td><b>Disponibilidad para solicitudes (proveedor)</b><br><img src="docs/images/desktop-dark-12-disponibilidad.webp" alt="Disponibilidad para solicitudes (proveedor) en escritorio, tema oscuro"></td></tr>
+</table>
+
+### Versión móvil (390 px de ancho)
+
+**Tema claro**
+
+<table>
+<tr><td align="center"><b>Inicio</b><br><img src="docs/images/mobile-light-01-inicio.webp" width="180" alt="Inicio en móvil, tema claro"></td><td align="center"><b>Explorar</b><br><img src="docs/images/mobile-light-02-explorar.webp" width="180" alt="Explorar en móvil, tema claro"></td><td align="center"><b>Proveedor</b><br><img src="docs/images/mobile-light-03-proveedor.webp" width="180" alt="Proveedor en móvil, tema claro"></td><td align="center"><b>Reseñas</b><br><img src="docs/images/mobile-light-03b-resenas.webp" width="180" alt="Reseñas en móvil, tema claro"></td></tr>
+<tr><td align="center"><b>Iniciar sesión</b><br><img src="docs/images/mobile-light-04-login.webp" width="180" alt="Iniciar sesión en móvil, tema claro"></td><td align="center"><b>Solicitar</b><br><img src="docs/images/mobile-light-05-solicitar.webp" width="180" alt="Solicitar en móvil, tema claro"></td><td align="center"><b>Mis solicitudes</b><br><img src="docs/images/mobile-light-06-mis-solicitudes.webp" width="180" alt="Mis solicitudes en móvil, tema claro"></td><td align="center"><b>Perfil y mascotas</b><br><img src="docs/images/mobile-light-10-perfil-propietario.webp" width="180" alt="Perfil y mascotas en móvil, tema claro"></td></tr>
+<tr><td align="center"><b>Panel proveedor</b><br><img src="docs/images/mobile-light-07-panel-proveedor.webp" width="180" alt="Panel proveedor en móvil, tema claro"></td><td align="center"><b>Solicitudes recibidas</b><br><img src="docs/images/mobile-light-08-solicitudes-proveedor.webp" width="180" alt="Solicitudes recibidas en móvil, tema claro"></td><td align="center"><b>Mis servicios</b><br><img src="docs/images/mobile-light-09-servicios.webp" width="180" alt="Mis servicios en móvil, tema claro"></td><td align="center"><b>Perfil proveedor</b><br><img src="docs/images/mobile-light-11-perfil-proveedor.webp" width="180" alt="Perfil proveedor en móvil, tema claro"></td></tr>
+<tr><td align="center"><b>Disponibilidad</b><br><img src="docs/images/mobile-light-12-disponibilidad.webp" width="180" alt="Disponibilidad en móvil, tema claro"></td></tr>
+</table>
+
+**Tema oscuro**
+
+<table>
+<tr><td align="center"><b>Inicio</b><br><img src="docs/images/mobile-dark-01-inicio.webp" width="180" alt="Inicio en móvil, tema oscuro"></td><td align="center"><b>Explorar</b><br><img src="docs/images/mobile-dark-02-explorar.webp" width="180" alt="Explorar en móvil, tema oscuro"></td><td align="center"><b>Proveedor</b><br><img src="docs/images/mobile-dark-03-proveedor.webp" width="180" alt="Proveedor en móvil, tema oscuro"></td><td align="center"><b>Reseñas</b><br><img src="docs/images/mobile-dark-03b-resenas.webp" width="180" alt="Reseñas en móvil, tema oscuro"></td></tr>
+<tr><td align="center"><b>Iniciar sesión</b><br><img src="docs/images/mobile-dark-04-login.webp" width="180" alt="Iniciar sesión en móvil, tema oscuro"></td><td align="center"><b>Solicitar</b><br><img src="docs/images/mobile-dark-05-solicitar.webp" width="180" alt="Solicitar en móvil, tema oscuro"></td><td align="center"><b>Mis solicitudes</b><br><img src="docs/images/mobile-dark-06-mis-solicitudes.webp" width="180" alt="Mis solicitudes en móvil, tema oscuro"></td><td align="center"><b>Perfil y mascotas</b><br><img src="docs/images/mobile-dark-10-perfil-propietario.webp" width="180" alt="Perfil y mascotas en móvil, tema oscuro"></td></tr>
+<tr><td align="center"><b>Panel proveedor</b><br><img src="docs/images/mobile-dark-07-panel-proveedor.webp" width="180" alt="Panel proveedor en móvil, tema oscuro"></td><td align="center"><b>Solicitudes recibidas</b><br><img src="docs/images/mobile-dark-08-solicitudes-proveedor.webp" width="180" alt="Solicitudes recibidas en móvil, tema oscuro"></td><td align="center"><b>Mis servicios</b><br><img src="docs/images/mobile-dark-09-servicios.webp" width="180" alt="Mis servicios en móvil, tema oscuro"></td><td align="center"><b>Perfil proveedor</b><br><img src="docs/images/mobile-dark-11-perfil-proveedor.webp" width="180" alt="Perfil proveedor en móvil, tema oscuro"></td></tr>
+<tr><td align="center"><b>Disponibilidad</b><br><img src="docs/images/mobile-dark-12-disponibilidad.webp" width="180" alt="Disponibilidad en móvil, tema oscuro"></td></tr>
+</table>
+
+### Selector de tema y menú móvil
+
+<table>
+<tr>
+<td><b>Selector de tema (escritorio)</b><br><img src="docs/images/desktop-selector-tema.webp" alt="Menú desplegable con las opciones Claro, Oscuro y Sistema"></td>
+<td align="center"><b>Menú de navegación (móvil)</b><br><img src="docs/images/mobile-dark-menu.webp" width="220" alt="Menú lateral de navegación en móvil, tema oscuro"></td>
+</tr>
+</table>
+
+### Sistema de diseño
+
+<img src="docs/images/desktop-design-system.webp" alt="Página /design-system con colores, tipografía y componentes">
+
+> Las capturas se regeneran con `python3 scripts/capture-screenshots.py` (ver [docs/README.md](./docs/README.md)). Vuelve a generarlas cuando cambie la interfaz.
+
 ## Stack
 
 | Capa | Tecnología |
