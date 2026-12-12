@@ -25,13 +25,13 @@ Cuentas de demostración (login → "Acceso rápido"): `ana@petcare.demo` (propi
    git checkout -b feature/nombre-corto
    ```
 
-   | Prefijo | Uso |
-   | --- | --- |
-   | `feature/` | Funcionalidad o sección nueva |
-   | `fix/` | Corrección de errores |
-   | `docs/` | Solo documentación |
-   | `test/` | Solo pruebas |
-   | `chore/` | Configuración, dependencias, CI |
+   | Prefijo    | Uso                             |
+   | ---------- | ------------------------------- |
+   | `feature/` | Funcionalidad o sección nueva   |
+   | `fix/`     | Corrección de errores           |
+   | `docs/`    | Solo documentación              |
+   | `test/`    | Solo pruebas                    |
+   | `chore/`   | Configuración, dependencias, CI |
 
 3. Haz commits pequeños y descriptivos (ver sección 3).
 4. Antes de subir, ejecuta las verificaciones locales (sección 5).
@@ -64,6 +64,8 @@ Estas reglas vienen de [`AGENTS.md`](./AGENTS.md) y aplican a todo cambio:
 
 - **Datos solo en el store.** Todo vive en `src/lib/petcare/store.ts` (con datos iniciales en `seed.ts`). Las pantallas no guardan datos propios en `localStorage`; añade acciones al store.
 - **Transiciones de estado solo en `canTransition`** (`pendiente → aceptada | rechazada`, `aceptada → finalizada`). Si cambias la regla, actualiza `src/test/petcare-rules.test.ts`.
+- **Reseñas solo con `canReview`**: el dueño de la solicitud, cuando está `finalizada`, una vez por solicitud.
+- **Si cambias la forma de `PetCareState`**, sube `SEED_VERSION` y agrega el paso en `migrateState` para no borrar los datos guardados de los usuarios.
 - **Rutas por rol** (`/propietario/*`, `/proveedor/*`, `/solicitar/*`) protegidas con `RequireRole` o el layout del proveedor.
 - **Estados siempre con `StatusBadge`** (color + icono + texto), nunca solo color.
 - **Colores solo con tokens semánticos** (`bg-card`, `text-muted-foreground`, `bg-success-soft`…). Nada de `bg-white` ni valores hex en componentes. Ver [`docs/TEMAS.md`](./docs/TEMAS.md).

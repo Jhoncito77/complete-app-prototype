@@ -10,13 +10,16 @@ flowchart TD
     B -- No --> C["Iniciar sesión / Registrarse"]
     B -- Sí --> D
     C --> D["Explorar servicios /explorar"]
-    D --> E["Elegir categoría y ciudad"]
+    D --> E["Elegir categoría, ciudad,<br/>calificación mínima y orden"]
     E --> F["Ver resultados"]
-    F --> G["Detalle del proveedor"]
+    F --> G["Detalle del proveedor<br/>servicios y reseñas"]
     G --> H["Solicitar servicio<br/>mascota, fecha, hora, notas"]
     H --> I["Confirmación de envío"]
     I --> J["Mis solicitudes"]
     J --> K(["Consultar estado"])
+    J --> L{"¿Finalizada y<br/>sin calificar?"}
+    L -- Sí --> M["Calificar servicio<br/>1-5 estrellas + comentario"]
+    M --> N(["Reseña visible en el<br/>perfil del proveedor"])
 ```
 
 ## Flujo del proveedor
@@ -34,6 +37,7 @@ flowchart TD
     H --> J["Marcar como finalizada<br/>cuando se presta el servicio"]
     B --> K["Mis servicios: crear, publicar, editar"]
     B --> L["Reportes"]
+    B --> R["Reseñas recientes<br/>y calificación promedio"]
 ```
 
 ## Ciclo de vida de una solicitud (propietario ↔ proveedor)
@@ -56,7 +60,9 @@ sequenceDiagram
     App-->>O: estado visible en Mis solicitudes (StatusBadge + historial)
     opt Si fue aceptada
         P->>App: updateRequestStatus(id, "finalizada")
-        App-->>O: estado "finalizada"
+        App-->>O: estado "finalizada" + botón "Calificar servicio"
+        O->>App: addReview(id, estrellas, comentario)
+        App-->>P: reseña en su panel y en su perfil público
     end
 ```
 
