@@ -18,7 +18,7 @@ describe("PetCare request rules", () => {
 
   it("counts requests per status for the provider summary", () => {
     const p1 = SEED.requests.filter((r) => r.providerId === "p1");
-    expect(countByStatus(p1)).toEqual({ total: 6, pendiente: 3, aceptada: 1, rechazada: 1, finalizada: 1 });
+    expect(countByStatus(p1)).toEqual({ total: 7, pendiente: 3, aceptada: 1, rechazada: 1, finalizada: 2 });
   });
 
   it("shows 'Precio a consultar' when no orientative price is defined", () => {

@@ -6,6 +6,7 @@ import type {
   Pet,
   Provider,
   RequestStatus,
+  Review,
   Role,
   Service,
   ServiceRequest,
@@ -30,12 +31,23 @@ function load() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as PetCareState;
-      if (parsed.version === SEED_VERSION) state = parsed;
+      const migrated = migrateState(JSON.parse(raw) as PetCareState);
+      if (migrated) state = migrated;
     }
   } catch {
     state = SEED;
   }
+}
+
+/**
+ * Brings data saved by an older version up to SEED_VERSION so users keep
+ * their requests. Returns null when the saved data can't be migrated.
+ */
+export function migrateState(saved: PetCareState): PetCareState | null {
+  if (saved.version === SEED_VERSION) return saved;
+  // v1 → v2: se agregan las reseñas.
+  if (saved.version === 1) return { ...saved, version: SEED_VERSION, reviews: SEED.reviews };
+  return null;
 }
 
 function persist() {
@@ -186,6 +198,15 @@ export function addPet(userId: string, pet: Omit<Pet, "id">) {
   }));
 }
 
+export function updatePet(userId: string, petId: string, patch: Omit<Pet, "id">) {
+  setState((s) => ({
+    ...s,
+    users: s.users.map((u) =>
+      u.id === userId ? { ...u, pets: u.pets.map((p) => (p.id === petId ? { ...patch, id: petId } : p)) } : u,
+    ),
+  }));
+}
+
 export function removePet(userId: string, petId: string) {
   setState((s) => ({
     ...s,
@@ -224,6 +245,49 @@ export function updateRequestStatus(id: string, status: RequestStatus, note?: st
         : r,
     ),
   }));
+}
+
+// ---------- Reviews ----------
+
+/** An owner can rate a request only once, only their own, and only after it is finished. */
+export function canReview(request: ServiceRequest, userId: string, reviews: Review[]): boolean {
+  return (
+    request.status === "finalizada" &&
+    request.ownerId === userId &&
+    !reviews.some((r) => r.requestId === request.id)
+  );
+}
+
+export interface ReviewInput {
+  requestId: string;
+  ownerId: string;
+  rating: number;
+  comment: string;
+}
+
+export function addReview(input: ReviewInput): { ok: true; review: Review } | { ok: false; error: string } {
+  load();
+  const request = state.requests.find((r) => r.id === input.requestId);
+  if (!request) return { ok: false, error: "No encontramos la solicitud." };
+  if (!canReview(request, input.ownerId, state.reviews)) {
+    return { ok: false, error: "Solo puedes calificar una vez tus solicitudes finalizadas." };
+  }
+  if (!Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5) {
+    return { ok: false, error: "Elige una calificación de 1 a 5 estrellas." };
+  }
+  const owner = state.users.find((u) => u.id === input.ownerId);
+  const review: Review = {
+    id: uid("rv"),
+    requestId: request.id,
+    providerId: request.providerId,
+    ownerId: input.ownerId,
+    ownerName: owner?.name ?? request.ownerName,
+    rating: input.rating,
+    comment: input.comment.trim(),
+    createdAt: new Date().toISOString(),
+  };
+  setState((s) => ({ ...s, reviews: [review, ...s.reviews] }));
+  return { ok: true, review };
 }
 
 // ---------- Services & provider ----------
@@ -275,4 +339,17 @@ export function countByStatus(requests: ServiceRequest[]) {
     rechazada: requests.filter((r) => r.status === "rechazada").length,
     finalizada: requests.filter((r) => r.status === "finalizada").length,
   };
+}
+
+export interface RatingSummary {
+  /** Promedio redondeado a un decimal; null si no hay reseñas */
+  average: number | null;
+  count: number;
+}
+
+export function providerRating(reviews: Review[], providerId: string): RatingSummary {
+  const mine = reviews.filter((r) => r.providerId === providerId);
+  if (mine.length === 0) return { average: null, count: 0 };
+  const avg = mine.reduce((sum, r) => sum + r.rating, 0) / mine.length;
+  return { average: Math.round(avg * 10) / 10, count: mine.length };
 }

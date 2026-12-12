@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PawPrint, Plus, Trash2 } from "lucide-react";
+import { PawPrint, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/petcare/ConfirmDialog";
@@ -9,8 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { CITIES } from "@/lib/petcare/categories";
-import { addPet, removePet, updateUser, useSession } from "@/lib/petcare/store";
+import { addPet, removePet, updatePet, updateUser, useSession } from "@/lib/petcare/store";
 import type { Pet, User } from "@/lib/petcare/types";
 
 export const Route = createFileRoute("/propietario/perfil")({
@@ -40,6 +41,7 @@ function ProfileForms({ user }: { user: User }) {
   const [nameError, setNameError] = useState<string | undefined>();
   const [petOpen, setPetOpen] = useState(false);
   const [toDelete, setToDelete] = useState<Pet | null>(null);
+  const [editing, setEditing] = useState<Pet | null>(null);
 
   function save(e: FormEvent) {
     e.preventDefault();
@@ -99,11 +101,17 @@ function ProfileForms({ user }: { user: User }) {
                       <p className="font-semibold">{p.name}</p>
                       <p className="text-sm text-muted-foreground">{p.species} · {p.breed || "Sin raza"}</p>
                       <p className="text-xs text-muted-foreground">{p.age}</p>
+                      {p.notes && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{p.notes}</p>}
                     </div>
                   </div>
-                  <Button variant="ghost" size="icon" onClick={() => setToDelete(p)} aria-label={`Eliminar a ${p.name}`}>
-                    <Trash2 className="text-destructive-strong" />
-                  </Button>
+                  <div className="flex shrink-0">
+                    <Button variant="ghost" size="icon" onClick={() => setEditing(p)} aria-label={`Editar a ${p.name}`}>
+                      <Pencil />
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => setToDelete(p)} aria-label={`Eliminar a ${p.name}`}>
+                      <Trash2 className="text-destructive-strong" />
+                    </Button>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -111,7 +119,18 @@ function ProfileForms({ user }: { user: User }) {
         </section>
       </div>
 
-      <PetDialog open={petOpen} onOpenChange={setPetOpen} onSave={(pet) => { addPet(user.id, pet); toast.success(`${pet.name} se agregó a tus mascotas`); }} />
+      {petOpen && (
+        <PetDialog open onOpenChange={setPetOpen} onSave={(pet) => { addPet(user.id, pet); toast.success(`${pet.name} se agregó a tus mascotas`); }} />
+      )}
+      {editing && (
+        <PetDialog
+          key={editing.id}
+          open
+          initial={editing}
+          onOpenChange={(o) => !o && setEditing(null)}
+          onSave={(pet) => { updatePet(user.id, editing.id, pet); toast.success(`Datos de ${pet.name} actualizados`); }}
+        />
+      )}
       <ConfirmDialog
         open={!!toDelete}
         onOpenChange={(o) => !o && setToDelete(null)}
@@ -131,11 +150,23 @@ function ProfileForms({ user }: { user: User }) {
   );
 }
 
-function PetDialog({ open, onOpenChange, onSave }: { open: boolean; onOpenChange: (o: boolean) => void; onSave: (p: Omit<Pet, "id">) => void }) {
-  const [name, setName] = useState("");
-  const [species, setSpecies] = useState<Pet["species"]>("Perro");
-  const [breed, setBreed] = useState("");
-  const [age, setAge] = useState("");
+/** Add (no `initial`) or edit a pet. Remount it with a `key` to reset the fields. */
+function PetDialog({
+  open,
+  onOpenChange,
+  onSave,
+  initial,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  onSave: (p: Omit<Pet, "id">) => void;
+  initial?: Pet | undefined;
+}) {
+  const [name, setName] = useState(initial?.name ?? "");
+  const [species, setSpecies] = useState<Pet["species"]>(initial?.species ?? "Perro");
+  const [breed, setBreed] = useState(initial?.breed ?? "");
+  const [age, setAge] = useState(initial?.age ?? "");
+  const [notes, setNotes] = useState(initial?.notes ?? "");
   const [error, setError] = useState<string | undefined>();
 
   function submit(e: FormEvent) {
@@ -144,8 +175,7 @@ function PetDialog({ open, onOpenChange, onSave }: { open: boolean; onOpenChange
       setError("Escribe el nombre de tu mascota.");
       return;
     }
-    onSave({ name: name.trim(), species, breed: breed.trim(), age: age.trim() });
-    setName(""); setBreed(""); setAge(""); setError(undefined);
+    onSave({ name: name.trim(), species, breed: breed.trim(), age: age.trim(), notes: notes.trim() || undefined });
     onOpenChange(false);
   }
 
@@ -153,7 +183,7 @@ function PetDialog({ open, onOpenChange, onSave }: { open: boolean; onOpenChange
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="text-h3">Agregar mascota</DialogTitle>
+          <DialogTitle className="text-h3">{initial ? `Editar a ${initial.name}` : "Agregar mascota"}</DialogTitle>
           <DialogDescription>Solo necesitamos lo básico.</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} noValidate className="space-y-4">
@@ -177,6 +207,9 @@ function PetDialog({ open, onOpenChange, onSave }: { open: boolean; onOpenChange
           </div>
           <FormField id="pet-breed" label="Raza" optional>
             <Input id="pet-breed" value={breed} onChange={(e) => setBreed(e.target.value)} placeholder="Ej.: Criollo" />
+          </FormField>
+          <FormField id="pet-notes" label="Cuidados especiales" optional hint="Alergias, medicamentos o carácter. Ayuda al proveedor a prepararse.">
+            <Textarea id="pet-notes" value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} maxLength={200} placeholder="Ej.: Alérgica al pollo, se asusta con el secador" />
           </FormField>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>

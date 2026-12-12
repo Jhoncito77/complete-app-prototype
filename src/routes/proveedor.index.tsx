@@ -2,9 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, ClipboardList, Clock, Inbox, PackageOpen, XCircle } from "lucide-react";
 import { EmptyState, PageHeader, SectionTitle, StatCard } from "@/components/petcare/common";
 import { ProviderRequests } from "@/components/petcare/ProviderRequests";
+import { RatingSummary, ReviewList } from "@/components/petcare/Rating";
 import { useProviderData } from "@/components/petcare/useProvider";
 import { Button } from "@/components/ui/button";
-import { countByStatus } from "@/lib/petcare/store";
+import { countByStatus, providerRating, usePetCare } from "@/lib/petcare/store";
 
 export const Route = createFileRoute("/proveedor/")({
   head: () => ({
@@ -22,10 +23,16 @@ export const Route = createFileRoute("/proveedor/")({
 
 function ProviderDashboard() {
   const { user, provider, services, requests } = useProviderData();
+  const { reviews } = usePetCare();
   if (!user || !provider) return null;
   const counts = countByStatus(requests);
   const pending = requests.filter((r) => r.status === "pendiente").slice(0, 5);
   const published = services.filter((s) => s.published).length;
+  const rating = providerRating(reviews, provider.id);
+  const recentReviews = reviews
+    .filter((r) => r.providerId === provider.id)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, 3);
 
   return (
     <div className="space-y-8">
@@ -71,6 +78,28 @@ function ProviderDashboard() {
         ) : (
           <ProviderRequests requests={pending} />
         )}
+      </section>
+
+      <section aria-labelledby="resenas">
+        <SectionTitle
+          action={
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/proveedores/$providerId" params={{ providerId: provider.id }} hash="resenas">Ver perfil público</Link>
+            </Button>
+          }
+        >
+          <span id="resenas">Lo que dicen tus clientes</span>
+        </SectionTitle>
+        <div className="surface-card p-6">
+          <RatingSummary rating={rating} className="text-base" />
+          {recentReviews.length === 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">Cuando marques un servicio como finalizado, el propietario podrá calificarte y verás aquí su reseña.</p>
+          ) : (
+            <div className="mt-4">
+              <ReviewList reviews={recentReviews} />
+            </div>
+          )}
+        </div>
       </section>
 
       {services.length === 0 && (

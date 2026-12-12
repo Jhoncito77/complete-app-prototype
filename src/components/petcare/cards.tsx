@@ -3,10 +3,13 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getCategory, formatPrice, type CategoryMeta } from "@/lib/petcare/categories";
+import { minPrice } from "@/lib/petcare/explore";
 import { providerImage } from "@/lib/petcare/images";
+import { providerRating, usePetCare } from "@/lib/petcare/store";
 import type { Provider, Service } from "@/lib/petcare/types";
 import { cn } from "@/lib/utils";
 import { DemoTag } from "./DemoNotice";
+import { RatingSummary } from "./Rating";
 
 export function CategoryCard({ category, compact }: { category: CategoryMeta; compact?: boolean }) {
   const Icon = category.icon;
@@ -33,14 +36,11 @@ export function CategoryCard({ category, compact }: { category: CategoryMeta; co
   );
 }
 
-export function minPrice(services: Service[]): number | null {
-  const prices = services.filter((s) => s.published && s.price != null).map((s) => s.price as number);
-  return prices.length ? Math.min(...prices) : null;
-}
-
 export function ProviderCard({ provider, services }: { provider: Provider; services: Service[] }) {
   const cat = getCategory(provider.category);
   const published = services.filter((s) => s.published);
+  const { reviews } = usePetCare();
+  const rating = providerRating(reviews, provider.id);
   return (
     <article className="surface-card group flex flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lift">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
@@ -59,6 +59,7 @@ export function ProviderCard({ provider, services }: { provider: Provider; servi
           <cat.icon aria-hidden /> {cat.label}
         </Badge>
         <h3 className="mt-3 text-h3 leading-snug">{provider.name}</h3>
+        <RatingSummary rating={rating} className="mt-1" />
         <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{provider.tagline || provider.description || "Sin descripción todavía."}</p>
         <dl className="mt-4 space-y-1.5 text-sm">
           <div className="flex items-center gap-2 text-muted-foreground">

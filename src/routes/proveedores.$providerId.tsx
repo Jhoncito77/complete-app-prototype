@@ -3,6 +3,7 @@ import { ArrowLeft, Clock, Info, Mail, MapPin, Phone, SearchX } from "lucide-rea
 import { PublicLayout } from "@/components/petcare/PublicLayout";
 import { EmptyState } from "@/components/petcare/common";
 import { DemoTag } from "@/components/petcare/DemoNotice";
+import { RatingSummary, ReviewList } from "@/components/petcare/Rating";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +16,8 @@ import {
 } from "@/components/ui/breadcrumb";
 import { formatPrice, getCategory } from "@/lib/petcare/categories";
 import { providerImage } from "@/lib/petcare/images";
-import { usePetCare, useSession } from "@/lib/petcare/store";
+import { providerRating, usePetCare, useSession } from "@/lib/petcare/store";
+import type { Review } from "@/lib/petcare/types";
 
 export const Route = createFileRoute("/proveedores/$providerId")({
   head: () => ({
@@ -59,6 +61,12 @@ function ProviderDetail() {
   const cat = getCategory(provider.category);
   const services = s.services.filter((x) => x.providerId === provider.id && x.published);
   const isOwnProvider = user?.providerId === provider.id;
+  const rating = providerRating(s.reviews, provider.id);
+  const reviews = s.reviews.filter((r) => r.providerId === provider.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const serviceName = (r: Review) => {
+    const req = s.requests.find((x) => x.id === r.requestId);
+    return s.services.find((x) => x.id === req?.serviceId)?.name;
+  };
 
   return (
     <PublicLayout>
@@ -98,6 +106,9 @@ function ProviderDetail() {
               </div>
               <h1 className="mt-3 text-h1">{provider.name}</h1>
               {provider.tagline && <p className="mt-1 text-base text-muted-foreground">{provider.tagline}</p>}
+              <a href="#resenas" className="mt-2 inline-block rounded-md hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <RatingSummary rating={rating} />
+              </a>
             </div>
 
             <section className="surface-card p-6" aria-labelledby="desc">
@@ -133,6 +144,21 @@ function ProviderDetail() {
                     </li>
                   ))}
                 </ul>
+              )}
+            </section>
+
+            <section id="resenas" className="surface-card scroll-mt-28 p-6" aria-labelledby="resenas-title">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="resenas-title" className="text-h3">Reseñas de propietarios</h2>
+                <RatingSummary rating={rating} />
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">Solo pueden calificar quienes ya recibieron el servicio.</p>
+              {reviews.length === 0 ? (
+                <p className="mt-4 text-sm text-muted-foreground">Este proveedor aún no tiene reseñas.</p>
+              ) : (
+                <div className="mt-4">
+                  <ReviewList reviews={reviews} serviceName={serviceName} />
+                </div>
               )}
             </section>
           </div>
