@@ -80,8 +80,10 @@ Para orientarte en el código, revisa [`docs/ARQUITECTURA.md`](./docs/ARQUITECTU
 bunx tsc --noEmit   # typecheck (bloquea en CI)
 bun run test        # pruebas con Vitest (bloquea en CI)
 bun run build       # build de producción (bloquea en CI)
-bun run lint        # lint (informativo por ahora)
+bun run lint        # lint + formato Prettier (bloquea en CI)
 ```
+
+Si el lint falla por formato, ejecuta `bun run format` (o `npm run format`) y haz commit del resultado.
 
 Si agregas lógica nueva en el store o reglas de negocio, añade pruebas en `src/test/`. Revisa también la pantalla en **modo claro y oscuro** y en **ancho de móvil**.
 

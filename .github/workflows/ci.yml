@@ -34,11 +34,9 @@ jobs:
         run: bun run test
 
   lint:
-    name: Lint (informativo)
+    name: Lint
     runs-on: ubuntu-latest
-    # Hoy hay ~500 errores de formato heredados (se corrigen con `npm run format`).
-    # No bloquea el PR; quitar continue-on-error cuando el repo quede limpio.
-    continue-on-error: true
+    # Bloquea el PR. Si falla por formato, ejecuta `npm run format` y haz commit.
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
