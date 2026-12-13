@@ -4,7 +4,7 @@
 
 ## Resumen de la App
 
-Aplicación web que centraliza servicios para mascotas.
+Aplicación web que centraliza servicios para mascotas, conectando de forma sencilla a dueños de mascotas con prestadores de servicios.
 
 - **Proveedores**: pueden registrarse y publicar los servicios que prestan.
 - **Propietarios**: pueden registrarse y solicitar los servicios publicados por los proveedores.
