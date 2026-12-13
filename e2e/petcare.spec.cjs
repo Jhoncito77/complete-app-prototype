@@ -3,9 +3,7 @@ const { test, expect } = require("@playwright/test");
 test("la página principal muestra el acceso a explorar servicios", async ({ page }) => {
   await page.goto("/");
 
-  await expect(
-    page.getByRole("heading", { level: 1, name: /Cuida a tu mascota/ }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Cuida a tu mascota/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Explorar servicios/ })).toBeVisible();
 });
 
