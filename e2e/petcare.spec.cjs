@@ -4,13 +4,22 @@ test("la página principal muestra el acceso a explorar servicios", async ({ pag
   await page.goto("/");
 
   await expect(page.getByRole("heading", { level: 1, name: /Cuida a tu mascota/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Explorar servicios/ })).toBeVisible();
+  // Hay varios enlaces "Explorar servicios" (cabecera, hero, pie): acotamos al contenido principal.
+  await expect(
+    page.getByRole("main").getByRole("link", { name: /Explorar servicios/ }),
+  ).toBeVisible();
 });
 
 test("el acceso de demostración abre el panel del propietario", async ({ page }) => {
   await page.goto("/login");
-  await page.getByRole("button", { name: "Entrar como propietario" }).click();
+  // Esperar a que React hidrate la página; si no, el clic se pierde.
+  await page.waitForLoadState("networkidle");
 
-  await expect(page).toHaveURL(/\/propietario\/?$/);
+  const entrar = page.getByRole("button", { name: "Entrar como propietario" });
+  await expect(async () => {
+    await entrar.click();
+    await expect(page).toHaveURL(/\/propietario\/?$/, { timeout: 2000 });
+  }).toPass({ timeout: 20_000 });
+
   await expect(page.getByText("Panel del propietario")).toBeVisible();
 });
