@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { THEME_INIT_SCRIPT } from "../lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -85,12 +86,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "PetCare — Servicios para mascotas en un solo lugar" },
       {
         name: "description",
-        content: "Encuentra veterinarias, peluquerías, paseadores y cuidadores, y gestiona tus solicitudes en PetCare.",
+        content:
+          "Encuentra veterinarias, peluquerías, paseadores y cuidadores, y gestiona tus solicitudes en PetCare.",
       },
       { property: "og:title", content: "PetCare — Servicios para mascotas en un solo lugar" },
       {
         property: "og:description",
-        content: "Encuentra veterinarias, peluquerías, paseadores y cuidadores, y gestiona tus solicitudes en PetCare.",
+        content:
+          "Encuentra veterinarias, peluquerías, paseadores y cuidadores, y gestiona tus solicitudes en PetCare.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -108,6 +111,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico`, type: "image/x-icon" },
     ],
+    // Aplica el tema guardado antes de pintar para evitar un destello de tema claro.
+    scripts: [{ children: THEME_INIT_SCRIPT }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -117,7 +122,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    // suppressHydrationWarning: el script de tema añade la clase `dark` a <html> antes de hidratar.
+    <html lang="es" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

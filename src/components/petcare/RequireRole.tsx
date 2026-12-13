@@ -20,7 +20,13 @@ export function PageSkeleton() {
   );
 }
 
-export function RequireRole({ role, children }: { role: Role; children: (user: User) => ReactNode }) {
+export function RequireRole({
+  role,
+  children,
+}: {
+  role: Role;
+  children: (user: User) => ReactNode;
+}) {
   const hydrated = useHydrated();
   const user = useSession();
   const location = useLocation();
@@ -34,7 +40,9 @@ export function RequireRole({ role, children }: { role: Role; children: (user: U
         <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-lavender text-primary">
           <Lock className="size-6" aria-hidden />
         </span>
-        <h1 className="mt-4 text-h2">{wrongRole ? "Esta sección es para otro tipo de cuenta" : "Inicia sesión para continuar"}</h1>
+        <h1 className="mt-4 text-h2">
+          {wrongRole ? "Esta sección es para otro tipo de cuenta" : "Inicia sesión para continuar"}
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {wrongRole
             ? `Tu cuenta es de ${user!.role}. Este espacio es para ${role === "proveedor" ? "proveedores" : "propietarios"}.`
@@ -43,12 +51,16 @@ export function RequireRole({ role, children }: { role: Role; children: (user: U
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
           {wrongRole ? (
             <Button asChild>
-              <Link to={user!.role === "proveedor" ? "/proveedor" : "/propietario"}>Ir a mi panel</Link>
+              <Link to={user!.role === "proveedor" ? "/proveedor" : "/propietario"}>
+                Ir a mi panel
+              </Link>
             </Button>
           ) : (
             <>
               <Button asChild>
-                <Link to="/login" search={{ redirect: location.href }}>Iniciar sesión</Link>
+                <Link to="/login" search={{ redirect: location.href }}>
+                  Iniciar sesión
+                </Link>
               </Button>
               <Button asChild variant="secondary">
                 <Link to="/registro">Crear cuenta</Link>

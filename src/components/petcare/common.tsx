@@ -20,7 +20,11 @@ export function PageHeader({
       <div>
         {eyebrow && <div className="mb-2">{eyebrow}</div>}
         <h1 className="text-h1">{title}</h1>
-        {description && <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground md:text-base">{description}</p>}
+        {description && (
+          <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground md:text-base">
+            {description}
+          </p>
+        )}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -41,7 +45,12 @@ export function EmptyState({
   className?: string | undefined;
 }) {
   return (
-    <div className={cn("paw-pattern flex flex-col items-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center", className)}>
+    <div
+      className={cn(
+        "paw-pattern flex flex-col items-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center",
+        className,
+      )}
+    >
       <span className="flex size-14 items-center justify-center rounded-2xl bg-lavender text-primary">
         <Icon className="size-7" aria-hidden />
       </span>
@@ -77,12 +86,18 @@ export function FormField({
       </Label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="flex items-center gap-1.5 text-[13px] text-destructive-strong" role="alert">
+        <p
+          id={`${id}-error`}
+          className="flex items-center gap-1.5 text-[13px] text-destructive-strong"
+          role="alert"
+        >
           <AlertCircle className="size-3.5 shrink-0" aria-hidden />
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-[13px] text-muted-foreground">{hint}</p>
+        <p id={`${id}-hint`} className="text-[13px] text-muted-foreground">
+          {hint}
+        </p>
       ) : null}
     </div>
   );

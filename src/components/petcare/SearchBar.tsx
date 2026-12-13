@@ -2,11 +2,23 @@ import { useNavigate } from "@tanstack/react-router";
 import { MapPin, Search } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { CITIES } from "@/lib/petcare/categories";
 import { cn } from "@/lib/utils";
 
-export function SearchBar({ className, size = "lg" }: { className?: string | undefined; size?: "lg" | "md" }) {
+export function SearchBar({
+  className,
+  size = "lg",
+}: {
+  className?: string | undefined;
+  size?: "lg" | "md";
+}) {
   const navigate = useNavigate();
   const [q, setQ] = useState("");
   const [city, setCity] = useState<string>("todas");
@@ -36,7 +48,10 @@ export function SearchBar({ className, size = "lg" }: { className?: string | und
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Ej.: vacunación, baño, paseo"
-          className={cn("w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground", size === "lg" ? "h-12" : "h-11")}
+          className={cn(
+            "w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground",
+            size === "lg" ? "h-12" : "h-11",
+          )}
         />
       </label>
       <div className="hidden h-8 w-px bg-border sm:block" aria-hidden />
@@ -49,7 +64,9 @@ export function SearchBar({ className, size = "lg" }: { className?: string | und
           <SelectContent>
             <SelectItem value="todas">Todas las ciudades</SelectItem>
             {CITIES.map((c) => (
-              <SelectItem key={c} value={c}>{c}</SelectItem>
+              <SelectItem key={c} value={c}>
+                {c}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>

@@ -13,18 +13,19 @@ export function DemoStrip() {
             Prototipo navegable (MVP) · Proveedores y solicitudes cargados con datos de demostración
           </span>
         </p>
-        <nav
-          aria-label="Documentación del proyecto"
-          className="flex flex-wrap items-center gap-2.5 sm:gap-3"
-        >
+        <nav aria-label="Documentación del proyecto" className="hidden items-center gap-3 sm:flex">
           <Link to="/design-system" className="hover:underline">
             Design System
           </Link>
-          <span aria-hidden className="text-secondary">·</span>
+          <span aria-hidden className="text-secondary">
+            ·
+          </span>
           <Link to="/flujos" className="hover:underline">
             User Flow y Journey
           </Link>
-          <span aria-hidden className="text-secondary">·</span>
+          <span aria-hidden className="text-secondary">
+            ·
+          </span>
           <Link to="/usabilidad" className="hover:underline">
             Pruebas de usabilidad
           </Link>

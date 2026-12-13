@@ -5,14 +5,30 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import { RequestHistory } from "./RequestHistory";
 import { StatusBadge } from "./StatusBadge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDate, formatShortDate, formatTime } from "@/lib/petcare/format";
 import { updateRequestStatus, usePetCare } from "@/lib/petcare/store";
 import type { RequestStatus, ServiceRequest } from "@/lib/petcare/types";
 
-type Action = { request: ServiceRequest; to: Extract<RequestStatus, "aceptada" | "rechazada" | "finalizada"> };
+type Action = {
+  request: ServiceRequest;
+  to: Extract<RequestStatus, "aceptada" | "rechazada" | "finalizada">;
+};
 
 const ACTION_COPY = {
   aceptada: {
@@ -35,7 +51,13 @@ const ACTION_COPY = {
   },
 };
 
-export function ProviderRequests({ requests, compact = false }: { requests: ServiceRequest[]; compact?: boolean }) {
+export function ProviderRequests({
+  requests,
+  compact = false,
+}: {
+  requests: ServiceRequest[];
+  compact?: boolean;
+}) {
   const s = usePetCare();
   const [detail, setDetail] = useState<string | null>(null);
   const [action, setAction] = useState<Action | null>(null);
@@ -60,12 +82,18 @@ export function ProviderRequests({ requests, compact = false }: { requests: Serv
     <>
       {r.status === "pendiente" && (
         <>
-          <Button size={size} variant="success" onClick={() => ask(r, "aceptada")}><Check /> Aceptar</Button>
-          <Button size={size} variant="destructive-outline" onClick={() => ask(r, "rechazada")}><X /> Rechazar</Button>
+          <Button size={size} variant="success" onClick={() => ask(r, "aceptada")}>
+            <Check /> Aceptar
+          </Button>
+          <Button size={size} variant="destructive-outline" onClick={() => ask(r, "rechazada")}>
+            <X /> Rechazar
+          </Button>
         </>
       )}
       {r.status === "aceptada" && (
-        <Button size={size} variant="secondary" onClick={() => ask(r, "finalizada")}><Flag /> Marcar finalizada</Button>
+        <Button size={size} variant="secondary" onClick={() => ask(r, "finalizada")}>
+          <Flag /> Marcar finalizada
+        </Button>
       )}
     </>
   );
@@ -96,10 +124,14 @@ export function ProviderRequests({ requests, compact = false }: { requests: Serv
                   <p className="text-foreground">{formatShortDate(r.date)}</p>
                   <p className="text-xs text-muted-foreground">{formatTime(r.time)}</p>
                 </TableCell>
-                <TableCell><StatusBadge status={r.status} /></TableCell>
+                <TableCell>
+                  <StatusBadge status={r.status} />
+                </TableCell>
                 <TableCell className="pr-5">
                   <div className="flex justify-end gap-2">
-                    <Button size="sm" variant="ghost" onClick={() => setDetail(r.id)}><Eye /> Revisar</Button>
+                    <Button size="sm" variant="ghost" onClick={() => setDetail(r.id)}>
+                      <Eye /> Revisar
+                    </Button>
                     {!compact && actions(r)}
                   </div>
                 </TableCell>
@@ -116,15 +148,20 @@ export function ProviderRequests({ requests, compact = false }: { requests: Serv
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="font-semibold">{svcName(r.serviceId)}</p>
-                <p className="text-sm text-muted-foreground">{r.ownerName} · {r.petName}</p>
+                <p className="text-sm text-muted-foreground">
+                  {r.ownerName} · {r.petName}
+                </p>
               </div>
               <StatusBadge status={r.status} />
             </div>
             <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-              <CalendarDays className="size-4" aria-hidden /> {formatShortDate(r.date)} · {formatTime(r.time)}
+              <CalendarDays className="size-4" aria-hidden /> {formatShortDate(r.date)} ·{" "}
+              {formatTime(r.time)}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button size="sm" variant="outline" onClick={() => setDetail(r.id)}><Eye /> Revisar</Button>
+              <Button size="sm" variant="outline" onClick={() => setDetail(r.id)}>
+                <Eye /> Revisar
+              </Button>
               {actions(r)}
             </div>
           </li>
@@ -137,22 +174,34 @@ export function ProviderRequests({ requests, compact = false }: { requests: Serv
           {current && (
             <>
               <DialogHeader>
-                <div className="flex items-center gap-2"><StatusBadge status={current.status} /></div>
+                <div className="flex items-center gap-2">
+                  <StatusBadge status={current.status} />
+                </div>
                 <DialogTitle className="text-h3">{svcName(current.serviceId)}</DialogTitle>
-                <DialogDescription>Solicitud de {current.ownerName} para {current.petName}</DialogDescription>
+                <DialogDescription>
+                  Solicitud de {current.ownerName} para {current.petName}
+                </DialogDescription>
               </DialogHeader>
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 <div className="rounded-xl bg-muted p-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted-foreground"><CalendarDays className="size-3.5" aria-hidden /> Fecha preferida</dt>
+                  <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <CalendarDays className="size-3.5" aria-hidden /> Fecha preferida
+                  </dt>
                   <dd className="mt-1 font-medium">{formatDate(current.date)}</dd>
                 </div>
                 <div className="rounded-xl bg-muted p-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted-foreground"><Clock className="size-3.5" aria-hidden /> Hora preferida</dt>
+                  <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Clock className="size-3.5" aria-hidden /> Hora preferida
+                  </dt>
                   <dd className="mt-1 font-medium">{formatTime(current.time)}</dd>
                 </div>
                 <div className="col-span-2 rounded-xl bg-muted p-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted-foreground"><Phone className="size-3.5" aria-hidden /> Contacto del propietario</dt>
-                  <dd className="mt-1 font-medium">{current.ownerName} · {current.ownerPhone || "Sin teléfono"}</dd>
+                  <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Phone className="size-3.5" aria-hidden /> Contacto del propietario
+                  </dt>
+                  <dd className="mt-1 font-medium">
+                    {current.ownerName} · {current.ownerPhone || "Sin teléfono"}
+                  </dd>
                 </div>
                 <div className="col-span-2 rounded-xl bg-muted p-3">
                   <dt className="text-xs text-muted-foreground">Observaciones</dt>
@@ -164,7 +213,9 @@ export function ProviderRequests({ requests, compact = false }: { requests: Serv
                 <RequestHistory history={current.history} />
               </div>
               {(current.status === "pendiente" || current.status === "aceptada") && (
-                <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">{actions(current, "default")}</div>
+                <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
+                  {actions(current, "default")}
+                </div>
               )}
             </>
           )}
@@ -181,7 +232,8 @@ export function ProviderRequests({ requests, compact = false }: { requests: Serv
         description={
           action && (
             <>
-              <b className="text-foreground">{svcName(action.request.serviceId)}</b> para {action.request.petName} ({action.request.ownerName}),{" "}
+              <b className="text-foreground">{svcName(action.request.serviceId)}</b> para{" "}
+              {action.request.petName} ({action.request.ownerName}),{" "}
               {formatDate(action.request.date)} a las {formatTime(action.request.time)}.
               {action.to === "aceptada" && " El propietario verá su reserva como confirmada."}
             </>
@@ -191,8 +243,16 @@ export function ProviderRequests({ requests, compact = false }: { requests: Serv
       >
         {action?.to === "rechazada" && (
           <div className="space-y-1.5">
-            <label htmlFor="reject-note" className="text-sm font-medium">Motivo <span className="font-normal text-muted-foreground">(opcional)</span></label>
-            <Textarea id="reject-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ej.: No tenemos disponibilidad en ese horario." className="min-h-[72px]" />
+            <label htmlFor="reject-note" className="text-sm font-medium">
+              Motivo <span className="font-normal text-muted-foreground">(opcional)</span>
+            </label>
+            <Textarea
+              id="reject-note"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="Ej.: No tenemos disponibilidad en ese horario."
+              className="min-h-[72px]"
+            />
           </div>
         )}
       </ConfirmDialog>

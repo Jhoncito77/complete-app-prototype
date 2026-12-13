@@ -17,12 +17,20 @@ interface LoginSearch {
 
 export const Route = createFileRoute("/login")({
   validateSearch: (s: Record<string, unknown>): LoginSearch => ({
-    redirect: typeof s["redirect"] === "string" && s["redirect"].startsWith("/") && !s["redirect"].startsWith("//") ? s["redirect"] : undefined,
+    redirect:
+      typeof s["redirect"] === "string" &&
+      s["redirect"].startsWith("/") &&
+      !s["redirect"].startsWith("//")
+        ? s["redirect"]
+        : undefined,
   }),
   head: () => ({
     meta: [
       { title: "Iniciar sesión — PetCare" },
-      { name: "description", content: "Accede a tu cuenta de PetCare como propietario o proveedor." },
+      {
+        name: "description",
+        content: "Accede a tu cuenta de PetCare como propietario o proveedor.",
+      },
       { property: "og:title", content: "Iniciar sesión — PetCare" },
       { property: "og:description", content: "Accede a tu cuenta de PetCare." },
       { property: "og:type", content: "website" },
@@ -47,7 +55,11 @@ function LoginPage() {
     toast.success(`¡Hola, ${user.name.split(" ")[0]}!`);
     const ownerOnly = redirect?.startsWith("/propietario") || redirect?.startsWith("/solicitar");
     const providerOnly = redirect?.startsWith("/proveedor/") || redirect === "/proveedor";
-    if (redirect && !(ownerOnly && user.role !== "propietario") && !(providerOnly && user.role !== "proveedor")) {
+    if (
+      redirect &&
+      !(ownerOnly && user.role !== "propietario") &&
+      !(providerOnly && user.role !== "proveedor")
+    ) {
       router.history.push(redirect);
       return;
     }
@@ -58,7 +70,8 @@ function LoginPage() {
     e.preventDefault();
     const next: typeof errors = {};
     if (!email.trim()) next.email = "Ingresa tu correo electrónico.";
-    else if (!EMAIL_RE.test(email.trim())) next.email = "Revisa el formato del correo. Ej.: nombre@correo.com";
+    else if (!EMAIL_RE.test(email.trim()))
+      next.email = "Revisa el formato del correo. Ej.: nombre@correo.com";
     if (!password) next.password = "Ingresa tu contraseña.";
     setErrors(next);
     if (Object.keys(next).length) return;
@@ -76,9 +89,16 @@ function LoginPage() {
   }
 
   return (
-    <AuthLayout aside={{ title: "Todo el cuidado de tu mascota, organizado", text: "Consulta tus solicitudes y su estado desde cualquier dispositivo." }}>
+    <AuthLayout
+      aside={{
+        title: "Todo el cuidado de tu mascota, organizado",
+        text: "Consulta tus solicitudes y su estado desde cualquier dispositivo.",
+      }}
+    >
       <h1 className="text-h1">¡Qué bueno verte de nuevo!</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Inicia sesión para gestionar tus solicitudes y servicios.</p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Inicia sesión para gestionar tus solicitudes y servicios.
+      </p>
 
       <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
         <FormField id="email" label="Correo electrónico" error={errors.email}>
@@ -120,19 +140,34 @@ function LoginPage() {
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         ¿No tienes cuenta?{" "}
-        <Link to="/registro" className="font-semibold text-primary hover:underline">Regístrate</Link>
+        <Link to="/registro" className="font-semibold text-primary hover:underline">
+          Regístrate
+        </Link>
       </p>
 
       <div className="mt-8 rounded-2xl border border-dashed border-primary/30 bg-lavender/60 p-4">
         <p className="text-sm font-semibold text-foreground">Acceso rápido de demostración</p>
         <p className="mt-0.5 text-xs text-muted-foreground">
-          Contraseña de ambas cuentas: <code className="font-semibold text-foreground">{DEMO_PASSWORD}</code>
+          Contraseña de ambas cuentas:{" "}
+          <code className="font-semibold text-foreground">{DEMO_PASSWORD}</code>
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <Button type="button" variant="secondary" size="sm" onClick={() => goAfterLogin(loginAs("propietario"))} title={DEMO_OWNER_EMAIL}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => goAfterLogin(loginAs("propietario"))}
+            title={DEMO_OWNER_EMAIL}
+          >
             <PawPrint /> Entrar como propietario
           </Button>
-          <Button type="button" variant="secondary" size="sm" onClick={() => goAfterLogin(loginAs("proveedor"))} title={DEMO_PROVIDER_EMAIL}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => goAfterLogin(loginAs("proveedor"))}
+            title={DEMO_PROVIDER_EMAIL}
+          >
             <Store /> Entrar como proveedor
           </Button>
         </div>

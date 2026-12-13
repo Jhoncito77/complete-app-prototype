@@ -8,7 +8,12 @@ export const PasswordInput = forwardRef<HTMLInputElement, Omit<ComponentProps<"i
     const [visible, setVisible] = useState(false);
     return (
       <div className="relative">
-        <Input ref={ref} type={visible ? "text" : "password"} className={cn("pr-12", className)} {...props} />
+        <Input
+          ref={ref}
+          type={visible ? "text" : "password"}
+          className={cn("pr-12", className)}
+          {...props}
+        />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
